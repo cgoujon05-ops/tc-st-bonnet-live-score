@@ -1,0 +1,1159 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TC ST BONNET LIVE SCORE</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #101c32;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+    h1 { color: #65dfb3; }
+.conteneur-terrains {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1800px;
+    margin: 25px auto;
+}
+
+.conteneur-terrains .match {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+}
+
+@media (max-width: 1000px) {
+    .conteneur-terrains {
+        grid-template-columns: 1fr;
+    }
+}
+    .match {
+      background: #243550;
+      border-radius: 15px;
+      padding: 20px;
+      max-width: 900px;
+      margin: 25px auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 22px;
+    }
+    td, th { padding: 12px 5px; }
+    td:first-child { text-align: left; }
+    .points { color: #65dfb3; font-weight: bold; }
+.vainqueur {
+    background: rgba(101, 223, 179, 0.12);
+    color: #65dfb3;
+    font-weight: bold;
+}
+    #status { font-size: 14px; color: #cbd5e1; }
+
+*{
+box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+
+body {
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+#status {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 0 10px;
+    line-height: 1.5;
+}input {
+    max-width: 90%;
+    box-sizing: border-box;
+} 
+ body {
+    padding: 10px;
+  }
+
+ .match {
+    padding: 5px;
+    margin: 15px auto;
+    width: 100%;
+}
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 12px;
+}
+.match {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+table {
+    overflow-wrap: anywhere;
+}
+th:first-child,
+td:first-child {
+    width: 25%;
+    overflow-wrap: anywhere;
+}
+
+td, th {
+    padding: 8px 1px;
+    font-size: 11px;
+}
+
+th:first-child,
+td:first-child {
+    width: 22%;
+}
+  td, th {
+    padding: 8px 1px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}
+ body.mode-spectateur .match button {
+  display: none !important;
+}
+ button:disabled {
+    background: #566174 !important;
+    color: #a0a8b4 !important;
+    opacity: 0.6;
+    cursor: not-allowed !important;
+}
+
+[hidden]{display:none!important} .nav13{max-width:1000px;margin:20px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.nav13 button{background:#243550;color:white;border:1px solid #52647e;border-radius:12px;padding:18px 8px;cursor:pointer;font-size:16px}.nav13 button[aria-pressed=true]{border-color:#65dfb3;color:#65dfb3}.outils13{max-width:1000px;margin:15px auto;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.outils13 input,.outils13 select{padding:10px;border-radius:8px;max-width:100%}.format13{color:#a7c9e8;font-size:14px}.match.masque13{display:none!important} #liste13{max-width:850px;margin:20px auto;text-align:left} #liste13 li{padding:10px;border-bottom:1px solid #52647e}
+
+#recherche13 {width:340px; color:#172338; background:white; font-size:16px}
+#terrain13 {min-width:190px; color:#172338; background:white; font-size:16px}
+#terrain13 option {color:#172338;background:white}
+#connexion-etat {color:#65dfb3;font-weight:bold}
+@media(max-width:600px){#recherche13,#terrain13{width:100%;min-width:0}}
+</style>
+</head>
+<body>
+  <h1>🎾 TC ST BONNET</h1>
+  <h2>LIVE SCORE — V14.0 ONLINE</h2>
+<input id="email-connexion" type="email" placeholder="Adresse e-mail">
+<input id="motdepasse-connexion" type="password" placeholder="Mot de passe">
+ <button id="btn-connexion" type="button">
+  🔐 Se connecter
+</button>
+ <button id="btn-deconnexion" type="button"
+style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:0; border-radius:8px; cursor:pointer;">
+  🔓 Se déconnecter
+</button>
+<p id="connexion-etat" aria-live="polite">Non connecté</p><p id="status">Connexion en attente...</p>
+<nav id="nav13" class="nav13" hidden></nav><h2 id="titre13" hidden></h2><p id="info13" hidden></p><ul id="liste13" hidden></ul>
+<div id="filtres13" style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin:25px auto;" hidden>
+
+  <div>
+    <label for="select-site">Site sportif</label>
+    <select id="select-site" style="padding:12px; font-size:16px; border-radius:8px;">
+      <option value="">Choisir un site</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="select-competition">Compétition</label>
+    <select id="select-competition" style="padding:12px; font-size:16px; border-radius:8px;">
+      <option value="">Choisir une compétition</option>
+    </select>
+  </div>
+
+</div>
+<div id="creation-match" style="background:#22334d; padding:20px; border-radius:15px; max-width:650px; margin:25px auto; display:none;">
+
+  <h2 style="color:#63dfb4; text-align:center;">
+    Créer un match
+  </h2>
+
+  <label>Terrain</label>
+  <input id="nouveau-terrain" type="text"
+    placeholder="Exemple : Terrain 4"
+    style="width:100%; padding:10px; box-sizing:border-box; margin-bottom:15px;">
+
+  <label>Joueur 1</label>
+  <select id="nouveau-joueur1"
+    style="width:100%; padding:10px; margin-bottom:15px;">
+    <option value="">Choisir un joueur</option>
+  </select>
+
+  <label>Joueur 2</label>
+  <select id="nouveau-joueur2"
+    style="width:100%; padding:10px; margin-bottom:15px;">
+    <option value="">Choisir un joueur</option>
+  </select>
+<label>Format du match</label>
+<select id="nouveau-format"
+  style="width:100%; padding:10px; margin-bottom:15px;">
+<optgroup label="Formats FFT 2027">
+<option value="fft-1">FFT 1 — 6 jeux, TB à 6/6</option>
+<option value="fft-2">FFT 2 — 6 jeux, TB à 6/6 + STB</option>
+<option value="fft-3">FFT 3 — 4 jeux, TB à 4/4 + STB — No Ad</option>
+<option value="fft-4">FFT 4 — 6 jeux, TB à 6/6 + STB — No Ad</option>
+<option value="fft-5">FFT 5 — 3 jeux, TB à 2/2 + STB — No Ad</option>
+<option value="fft-6">FFT 6 — 4 jeux, TB à 3/3 + STB — No Ad</option>
+<option value="fft-7">FFT 7 — 5 jeux, TB à 4/4 + STB — No Ad</option>
+</optgroup>
+<optgroup label="Formats libres">
+  <option value="standard">2 sets gagnants de 6 jeux</option>
+  <option value="6-stb">2 sets de 6 jeux + super tie-break</option>
+  <option value="4-sets">2 sets gagnants de 4 jeux</option>
+  <option value="4-stb">2 sets de 4 jeux + super tie-break</option>
+  <option value="3-sets">2 sets gagnants de 3 jeux</option>
+  <option value="3-stb">2 sets de 3 jeux + super tie-break</option>
+  <option value="5-sets">2 sets gagnants de 5 jeux</option>
+  <option value="5-stb">2 sets de 5 jeux + super tie-break</option>
+  <option value="6-unique">Set unique de 6 jeux</option>
+  <option value="9-unique">Set unique de 9 jeux</option>
+  <option value="stb-unique">Super tie-break en 10 points</option>
+</optgroup>
+</select>
+
+<label style="display:block; margin-bottom:15px;">
+  <input type="checkbox" id="nouveau-no-ad">
+  Point décisif à 40-40 (No Ad)
+</label>
+<p id="regles-format" style="color:#65dfb3; font-size:14px"></p>
+  <button id="btn-creer-match" type="button"
+    style="background:#16a34a; color:white; padding:15px; border:0; border-radius:10px; width:100%; font-size:18px;">
+    + Créer le match
+  </button>
+
+</div><div id="outils13" class="outils13" hidden><input id="recherche13" placeholder="Rechercher un joueur ou un terrain" aria-label="Recherche"><select id="terrain13" aria-label="Filtrer par terrain"><option value="">Tous les terrains</option></select></div><div class="conteneur-terrains" id="conteneur-terrains" hidden>
+  <div class="match" id="match-terrain-1">
+    <h3 id="tournoi">Match de démonstration</h3>
+    <p id="terrain">Terrain 1</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Joueur</th>
+<th>Set 1</th>
+<th>Set 2</th>
+<th>Set 3</th>
+<th>Jx</th>
+<th>Pts</th>
+        </tr>
+      </thead>
+      <tbody id="scores"></tbody>
+    </table>
+<p id="statut-terrain1" style="text-align:center; font-weight:bold; color:#4ade80;">
+  ● MATCH EN COURS
+</p>
+<div style="display:flex; gap:15px; justify-content:center; margin-top:25px; flex-wrap:wrap;">
+  <button id="btn-joueur1" type="button"style="padding:18px; font-size:18px; border-radius:12px;">
+    🎾 Point Joueur 1
+  </button>
+
+  <button id="btn-joueur2" type="button"style="padding:18px; font-size:18px; border-radius:12px;">
+    🎾 Point Joueur 2
+  </button>
+<button id="btn-annuler1" type="button"
+style="padding:14px; font-size:16px; border-radius:12px; background:#92400e; color:white;">
+  ↶ Annuler le dernier point
+</button>
+</div>
+  </div>
+
+
+<div class="match" id="match-terrain-2">
+  <h3 id="tournoi2">Tournoi TC ST BONNET</h3>
+  <p id="terrain2">Terrain 2</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Joueur</th>
+        <th>Set 1</th>
+        <th>Set 2</th>
+        <th>Set 3</th>
+        <th>Jx</th>
+        <th>Pts</th>
+      </tr>
+    </thead>
+    <tbody id="scores-terrain-2"></tbody>
+  </table>
+<p id="statut-terrain2" style="text-align:center; font-weight:bold; color:#4ade80;">
+  ● MATCH EN COURS
+</p>
+  <div style="display:flex; gap:15px; justify-content:center; margin-top:25px; flex-wrap:wrap;">
+<button id="btn-terrain2-joueur1" type="button" style="padding:18px; font-size:18px; border-radius:12px;">
+  🎾 Point Joueur 1
+</button>
+
+<button id="btn-terrain2-joueur2" type="button" style="padding:18px; font-size:18px; border-radius:12px;">
+  🎾 Point Joueur 2
+</button>
+<button id="btn-annuler2" type="button"
+style="padding:14px; font-size:16px; border-radius:12px; background:#92400e; color:white;">
+  ↶ Annuler le dernier point
+</button>
+  </div>
+</div>
+
+</div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    const SUPABASE_URL =
+      "https://etnbcxqmlevrbwercsic.supabase.co";
+
+    const SUPABASE_KEY = "sb_publishable_nxiJI8VZ8ltnBgWRvvNdMw_HJvzVkoR";
+
+let MATCH_ID_1 = null;
+let MATCH_ID_2 = null;   const status = document.getElementById("status");
+let roleUtilisateur = null;
+let autorisationsMatchs = new Set();
+function peutSaisirMatch(matchId) {
+    return roleUtilisateur === "admin" ||
+        (roleUtilisateur !== "spectator" && autorisationsMatchs.has(matchId));
+}
+const formatsFFT = {"fft-1": [6, 6, false, false], "fft-2": [6, 6, false, true], "fft-3": [4, 4, true, true], "fft-4": [6, 6, true, true], "fft-5": [3, 2, true, true], "fft-6": [4, 3, true, true], "fft-7": [5, 4, true, true]};
+function lireFormat() {
+  const valeur = document.getElementById("nouveau-format").value;
+  const fft = formatsFFT[valeur];
+  const jeux = fft ? fft[0] : (parseInt(valeur, 10) || 6);
+  return {
+    sets_to_win: ["6-unique", "9-unique", "stb-unique"].includes(valeur) ? 1 : 2,
+    games_per_set: jeux,
+    tiebreak_at: fft ? fft[1] : jeux,
+    tiebreak_points: 7,
+    super_tiebreak_points: 10,
+    final_super_tiebreak: fft ? fft[3] : valeur.endsWith("-stb"),
+    tiebreak_only: valeur === "stb-unique",
+    no_ad: fft ? fft[2] : document.getElementById("nouveau-no-ad").checked,
+    format_code: valeur
+  };
+}
+function actualiserFormat() {
+  const valeur = document.getElementById("nouveau-format").value;
+  const caseNoAd = document.getElementById("nouveau-no-ad");
+  const fft = formatsFFT[valeur];
+  caseNoAd.disabled = !!fft || valeur === "stb-unique";
+  if (fft) caseNoAd.checked = fft[2];
+  if (valeur === "stb-unique") caseNoAd.checked = false;
+  const f = lireFormat();
+  document.getElementById("regles-format").textContent = f.tiebreak_only ? "Super tie-break en 10 points, 2 points d’écart" : `${f.sets_to_win} set(s) gagnant(s) • ${f.games_per_set} jeux • TB à ${f.tiebreak_at}/${f.tiebreak_at} • ${f.no_ad ? "No Ad" : "Avantages"}${f.final_super_tiebreak ? " • 3e set : STB 10 points" : ""}`;
+}
+document.getElementById("nouveau-format").addEventListener("change", actualiserFormat);
+document.getElementById("nouveau-no-ad").addEventListener("change", actualiserFormat);
+actualiserFormat();
+
+let page13="home";
+const el13=id=>document.getElementById(id);
+function filtrer13(){const q=el13("recherche13").value.trim().toLowerCase(), t=el13("terrain13").value;let n=0;document.querySelectorAll("#conteneur-terrains .match").forEach(b=>{const ok=b.dataset.etat===page13 && (!t||b.dataset.terrain===t)&&(!q||(b.dataset.recherche||"").includes(q));b.classList.toggle("masque13",!ok);if(ok)n++;});const blocs=[...el13("conteneur-terrains").querySelectorAll(".match")];blocs.sort((a,b)=>page13==="finished"?(b.dataset.creation||"").localeCompare(a.dataset.creation||""): (a.dataset.terrain||"").localeCompare(b.dataset.terrain||"","fr",{numeric:true}));blocs.forEach(b=>el13("conteneur-terrains").appendChild(b));if(["live","finished"].includes(page13))el13("info13").textContent=el13("select-competition").value ? n+" match(s) affiché(s)" : "Choisis un site et une compétition.";}
+function ouvrir13(page){page13=page;const titres={home:"Accueil",live:"Matchs en cours",finished:"Matchs terminés",future:"Matchs à venir",create:"Créer un match",sites:"Sites et terrains",players:"Joueurs",competitions:"Compétitions",admin:"Administration"};el13("titre13").textContent=titres[page];el13("titre13").hidden=false;el13("info13").hidden=false;el13("info13").textContent="";el13("liste13").hidden=true;el13("filtres13").hidden=!["live","finished","create","sites","competitions"].includes(page);el13("outils13").hidden=!["live","finished"].includes(page);el13("conteneur-terrains").hidden=!["live","finished"].includes(page);el13("creation-match").style.display=page==="create"&&["admin","coach"].includes(roleUtilisateur)?"block":"none";el13("admin-panel").hidden=page!=="admin"||roleUtilisateur!=="admin";document.querySelectorAll("#nav13 button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===page)));if(page==="home")el13("info13").textContent="Choisis une rubrique dans le menu.";if(page==="future")el13("info13").textContent="Programmation à venir : cette fonction nécessite une prochaine évolution de la base de données.";if(page==="sites"||page==="competitions")el13("info13").textContent="Consulte les sites et compétitions disponibles dans les menus. Gestion détaillée à venir.";if(page==="players"){const l=el13("liste13");l.replaceChildren();Array.from(el13("nouveau-joueur1").options).filter(o=>o.value).forEach(o=>{const li=document.createElement("li");li.textContent=o.textContent;l.append(li);});l.hidden=false;}filtrer13();}
+function initialiser13(){const nav=el13("nav13");const pages=[["home","Accueil"],["live","Matchs en cours"],["future","Matchs à venir"],["finished","Matchs terminés"],["sites","Sites et terrains"],["players","Joueurs"],["competitions","Compétitions"]];if(["admin","coach"].includes(roleUtilisateur))pages.splice(4,0,["create","Créer un match"]);if(roleUtilisateur==="admin")pages.push(["admin","Administration"]);pages.forEach(([p,n])=>{const b=document.createElement("button");b.type="button";b.dataset.page=p;b.textContent=n;b.onclick=()=>ouvrir13(p);nav.append(b);});nav.hidden=false;el13("recherche13").oninput=filtrer13;el13("terrain13").onchange=filtrer13;ouvrir13("home");}
+function afficher(match, terrain = 1) {   
+   const score = match.score || {};
+const matchTermine =
+  score.status === "finished" || match.status === "finished";
+
+const bloc13 = document.getElementById("match-terrain-"+terrain);
+bloc13.dataset.etat = matchTermine ? "finished" : (match.status === "live" || match.status === "in_progress" ? "live" : "other");
+bloc13.dataset.terrain = match.court_name || "";
+bloc13.dataset.creation = match.created_at || "";
+bloc13.dataset.recherche = [match.court_name,match.joueur1?.full_name,match.joueur2?.full_name].join(" ").toLowerCase();
+let format13 = bloc13.querySelector(".format13"); if(!format13){format13=document.createElement("p");format13.className="format13";bloc13.querySelector("h3").after(format13);}
+const f13=match.scoring_format||{};format13.textContent=f13.tiebreak_only ? "Super tie-break seul" : `${f13.games_per_set ?? 6} jeux/set · TB à ${f13.tiebreak_at ?? f13.games_per_set ?? 6}/${f13.tiebreak_at ?? f13.games_per_set ?? 6}${f13.no_ad ? " · No Ad" : ""}${f13.final_super_tiebreak ? " · STB décisif" : ""}`;
+const vainqueur = score.match_winner;
+const statutTerrain = document.getElementById(
+  "statut-terrain" + terrain
+);
+
+if (matchTermine) {
+  statutTerrain.textContent = "🏆 MATCH TERMINÉ";
+  statutTerrain.style.color = "#fbbf24";
+} else {
+  statutTerrain.textContent = "● MATCH EN COURS";
+  statutTerrain.style.color = "#4ade80";
+}
+document.getElementById(terrain === 1 ? "btn-joueur1" : "btn-terrain" + terrain + "-joueur1").disabled = matchTermine || !peutSaisirMatch(match.id);
+
+document.getElementById(terrain === 1 ? "btn-joueur2" : "btn-terrain" + terrain + "-joueur2").disabled = matchTermine || !peutSaisirMatch(match.id);document.getElementById("btn-annuler" + terrain).disabled =
+matchTermine ||   !peutSaisirMatch(match.id);      const points = score.points || [0, 0];
+const jeuxTieBreak = score.games || [0, 0];
+const formatMatch = match.scoring_format || {};
+const seuilTieBreak = formatMatch.tiebreak_at ?? formatMatch.games_per_set ?? 6;
+
+const enTieBreak =
+  score.is_tiebreak === true ||
+  score.is_super_tiebreak === true ||
+  formatMatch.tiebreak_only === true ||
+  (
+    jeuxTieBreak[0] === seuilTieBreak &&
+    jeuxTieBreak[1] === seuilTieBreak
+  );
+const valeursTennis = ["0", "15", "30", "40"];
+
+const pointsAffiches = enTieBreak
+  ? points.map(p => String(p))
+  : points.map((p, i) => {
+  const adversaire = points[1 - i];
+
+  if (p >= 3 && adversaire >= 3) {
+    if (p === adversaire) return "40";
+    if (p > adversaire) return "AV";
+    return "40";
+  }
+
+  return valeursTennis[Math.min(p, 3)];
+});
+      const jeux = score.games || [0, 0];
+      const sets = score.sets || [0, 0];
+
+ const historiqueSets = score.set_history || [];
+const scoresSets = [0, 1].map(i =>
+  [0, 1, 2].map(numeroSet => {
+    const set = historiqueSets[numeroSet];
+
+    if (set) {
+if (set.tiebreak && (
+   set.super_tiebreak === true ||
+  formatMatch.tiebreak_only ||
+  (formatMatch.final_super_tiebreak && numeroSet === 2)
+)) {
+  return set.tiebreak[i];
+}
+
+return set.tiebreak && set.games[i] === seuilTieBreak
+  ? set.games[i] + " (" + set.tiebreak[i] + ")"
+  : set.games[i];    }
+
+    if (numeroSet === historiqueSets.length && !matchTermine) {
+      return jeux[i];
+    }
+
+    return "-";
+  })
+);
+const menuCompetition = document.getElementById("select-competition");
+
+const nomCompetition =
+    menuCompetition.selectedOptions[0]?.textContent ||
+    "Tournoi TC ST BONNET";
+
+document.getElementById(
+    terrain === 1 ? "tournoi" : "tournoi" + terrain
+).textContent = nomCompetition;
+
+document.getElementById(
+  terrain === 1 ? "terrain" : "terrain" + terrain
+).textContent = match.court_name || "Terrain " + terrain;const joueurs = [
+    match.joueur1
+        ? `${match.joueur1.full_name} (${match.joueur1.ranking || "NC"})`
+        : "Joueur 1",
+    match.joueur2
+        ? `${match.joueur2.full_name} (${match.joueur2.ranking || "NC"})`
+        : "Joueur 2"
+];
+const tbody = document.getElementById(terrain === 1 ? "scores" : "scores-terrain-" + terrain);      tbody.replaceChildren();
+
+      joueurs.forEach((nom, i) => {
+        const ligne = document.createElement("tr");
+if (matchTermine && vainqueur === i + 1) {
+  ligne.classList.add("vainqueur");
+}
+[nom, ...scoresSets[i], jeux[i], pointsAffiches[i]].forEach((val, j) => {
+          const cellule = document.createElement("td");
+          cellule.textContent = val;
+          if (j === 5) cellule.className = "points";
+          ligne.appendChild(cellule);
+        });
+        tbody.appendChild(ligne);
+      });
+      filtrer13();
+    }
+document.getElementById("btn-connexion").addEventListener("click", async () => {
+  const email = document.getElementById("email-connexion").value.trim();
+  const password = document.getElementById("motdepasse-connexion").value;
+
+  const { error } = await window.supabase
+    .createClient(SUPABASE_URL, SUPABASE_KEY)
+    .auth.signInWithPassword({ email, password });
+
+  if (error) {
+    alert("Connexion impossible : " + error.message);
+  } else {
+    alert("Connexion réussie !");
+window.location.reload();
+  }
+});
+    async function demarrer() {
+      if (SUPABASE_KEY === "COLLER_CLE_PUBLIQUE_ICI") {
+        status.textContent = "Clé publique à renseigner";
+        return;
+      }
+
+      if (!window.supabase) {
+        status.textContent = "Bibliothèque Supabase indisponible";
+        return;
+      }
+
+      const client = window.supabase.createClient(
+        SUPABASE_URL, SUPABASE_KEY
+      );
+const { data: { session } } = await client.auth.getSession();
+document.getElementById("btn-deconnexion").style.display =
+  session ? "inline-block" : "none";
+
+document.getElementById("btn-deconnexion")
+.addEventListener("click", async () => {
+
+  const { error } = await client.auth.signOut({
+    scope: "local"
+  });
+
+  if (error) {
+    alert("Erreur de déconnexion : " + error.message);
+    return;
+  }
+
+  alert("Déconnexion réussie !");
+  window.location.reload();
+
+});
+
+async function verifierRole() {
+  const formulaire = document.getElementById("creation-match");
+  formulaire.style.display = "none";
+
+  const { data: { user }, error: erreurAuth } =
+    await client.auth.getUser();
+
+  if (erreurAuth || !user) return;
+
+  const { data, error } = await client
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !data) return;
+roleUtilisateur = data.role;
+document.getElementById("admin-panel").hidden =
+  data.role !== "admin";
+if (data.role === "spectator") {
+  document.body.classList.add("mode-spectateur");
+}
+
+  if (data.role === "admin" || data.role === "coach") {
+    formulaire.style.display = "block";
+  }
+}
+
+if (session) await verifierRole();
+else { roleUtilisateur = "spectator"; document.body.classList.add("mode-spectateur"); }
+initialiser13();
+el13("connexion-etat").textContent = roleUtilisateur ? "Connecté — " + ({admin:"Administrateur",coach:"Entraîneur",spectator:"Spectateur"}[roleUtilisateur] || roleUtilisateur) : "Connecté — rôle indisponible";
+if(session) { for(const id of ["email-connexion","motdepasse-connexion","btn-connexion"]) el13(id).hidden=true; } else { el13("connexion-etat").textContent="Mode spectateur — sans connexion"; ouvrir13("live"); }
+status.textContent = session ? "Connexion établie" : "Consultation publique";
+document.getElementById("conteneur-terrains").style.display = "none";
+
+
+async function chargerAutorisations() {
+  autorisationsMatchs.clear();
+  if (!session) return;
+
+  const { data, error } = await client
+    .from("match_permissions")
+    .select("match_id, can_score")
+    .eq("user_id", session.user.id)
+    .eq("can_score", true);
+
+  if (error) {
+    console.error("Erreur autorisations :", error.message);
+    return;
+  }
+
+  data.forEach(permission => {
+    autorisationsMatchs.add(permission.match_id);
+  });
+}
+
+await chargerAutorisations();
+
+
+async function chargerUtilisateursAdmin() {
+  const panneau = document.getElementById("admin-panel");
+
+  if (roleUtilisateur !== "admin") return;
+
+  const { data, error } = await client
+    .from("profiles")
+    .select("id, display_name, role")
+    .order("display_name");
+
+  if (error) {
+    document.getElementById("admin-message").textContent =
+      "Erreur : " + error.message;
+    return;
+  }
+
+  const liste = document.getElementById("admin-user");
+
+  liste.innerHTML =
+    '<option value="">Choisir un utilisateur</option>';
+
+  data.forEach(utilisateur => {
+    const option = document.createElement("option");
+    option.value = utilisateur.id;
+    option.textContent =
+      (utilisateur.display_name || utilisateur.id) + " (" + utilisateur.role + ")";
+    liste.appendChild(option);
+  });
+}
+
+await chargerUtilisateursAdmin();
+async function chargerMatchsAdmin() {
+  const panneau = document.getElementById("admin-panel");
+
+  if (roleUtilisateur !== "admin") return;
+
+  const { data, error } = await client
+    .from("matches")
+    .select("id, court_name, status")
+    .order("court_name");
+
+  if (error) {
+    document.getElementById("admin-message").textContent =
+      "Erreur : " + error.message;
+    return;
+  }
+
+  const liste = document.getElementById("admin-match");
+
+  liste.innerHTML =
+    '<option value="">Choisir un match</option>';
+
+  data.forEach(match => {
+    const option = document.createElement("option");
+    option.value = match.id;
+    option.textContent =
+      match.court_name + " - " +
+      (match.status === "finished" ? "Terminé" : match.status === "live" ? "En cours" : match.status);
+
+    liste.appendChild(option);
+  });
+}
+
+await chargerMatchsAdmin();
+async function chargerDiffusion(){
+ if(roleUtilisateur!=="admin")return;
+ const l=el13("diffusion-liste"); l.replaceChildren();
+ const {data,error}=await client.from("competitions").select("id,name,is_public").order("name");
+ if(error){l.textContent=error.message;return;}
+ for(const c of data){const row=document.createElement("p"), b=document.createElement("button");
+ row.append(document.createTextNode(c.name+" — "+(c.is_public?"Publique":"Privée")+" "));
+ b.textContent=c.is_public?"Rendre privée":"Rendre publique";
+ b.onclick=async()=>{if(!c.is_public&&!confirm("Confirmer que les noms, classements et scores de cette compétition peuvent être diffusés publiquement ?"))return;
+ b.disabled=true; const {error}=await client.rpc("tennis_set_competition_public",{p_competition_id:c.id,p_is_public:!c.is_public});
+ if(error){alert(error.message);b.disabled=false;return;} await chargerDiffusion();};row.append(b);l.append(row);}
+}
+await chargerDiffusion();
+const boutonAdmin13 = document.querySelector('#nav13 button[data-page="admin"]');
+if (boutonAdmin13) boutonAdmin13.addEventListener("click", async () => {
+  el13("admin-message").textContent = "Chargement…";
+  el13("admin-message").style.color = "white";
+  await chargerUtilisateursAdmin();
+  await chargerMatchsAdmin();
+  if(el13("admin-message").textContent === "Chargement…") el13("admin-message").textContent = "";
+});
+async function modifierAutorisation(canScore) {
+  const userId =
+    document.getElementById("admin-user").value;
+
+  const matchId =
+    document.getElementById("admin-match").value;
+
+  const message =
+    document.getElementById("admin-message");
+
+  if (!userId || !matchId) {
+    message.style.color = "#fbbf24";
+    message.textContent =
+      "Choisis un utilisateur et un match.";
+    return;
+  }
+
+  const { error } = await client.rpc(
+    "tennis_set_match_permission",
+    {
+      p_match_id: matchId,
+      p_user_id: userId,
+      p_can_score: canScore
+    }
+  );
+
+  if (error) {
+    message.style.color = "#ef4444";
+    message.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  message.style.color = "#60d9b5";
+  message.textContent = canScore
+    ? "Autorisation accordée avec succès."
+    : "Autorisation retirée avec succès.";
+}
+
+document.getElementById("admin-autoriser")
+  .addEventListener("click", () => {
+    modifierAutorisation(true);
+  });
+
+document.getElementById("admin-interdire")
+  .addEventListener("click", () => {
+    modifierAutorisation(false);
+  });
+  async function chargerJoueurs() {
+  const { data, error } = await client
+    .from("players")
+    .select("id, full_name, ranking")
+    .order("full_name");
+
+  if (error) {
+    alert("Erreur chargement joueurs : " + error.message);
+    return;
+  }
+
+  ["nouveau-joueur1", "nouveau-joueur2"].forEach(id => {
+    const select = document.getElementById(id);
+    select.innerHTML = '<option value="">Choisir un joueur</option>';
+
+    data.forEach(joueur => {
+      const option = document.createElement("option");
+      option.value = joueur.id;
+      option.textContent = joueur.full_name + " (" + (joueur.ranking || "NC") + ")";
+      select.appendChild(option);
+    });
+  });
+}
+
+await chargerJoueurs();
+
+document.getElementById("btn-creer-match")
+  .addEventListener("click", async () => {
+
+    const siteId = document.getElementById("select-site").value;
+    const competitionId = document.getElementById("select-competition").value;
+    const terrain = document.getElementById("nouveau-terrain").value.trim();
+    const joueur1 = document.getElementById("nouveau-joueur1").value;
+    const joueur2 = document.getElementById("nouveau-joueur2").value;
+
+    if (!siteId || !competitionId || !terrain || !joueur1 || !joueur2) {
+      alert("Merci de renseigner tous les champs.");
+      return;
+    }
+
+    if (joueur1 === joueur2) {
+      alert("Les deux joueurs doivent être différents.");
+      return;
+    }
+
+    const { data: { user }, error: erreurAuth } =
+  await client.auth.getUser();
+
+if (erreurAuth || !user) {
+  alert("Vous devez être connecté.");
+  return;
+}
+
+const { error } = await client
+  .from("matches")
+  .insert({
+    venue_id: siteId,
+    competition_id: competitionId,
+    court_name: terrain,
+    player1_id: joueur1,
+    player2_id: joueur2,
+    created_by: user.id,
+    status: "live",
+scoring_format: lireFormat(),    score: {
+      sets: [0, 0],
+      games: [0, 0],
+      points: [0, 0],
+      set_history: [],
+      status: "in_progress"
+    }
+  });
+
+if (error) {
+  if (error.code === "23505" &&
+      error.message.includes("unique_terrain_match_live")) {
+    alert("TERRAIN DÉJÀ OCCUPÉ\n\nUn match est déjà en cours sur ce terrain.\n\nVeuillez sélectionner un autre terrain ou attendre la fin du match.");
+  } else {
+    alert("Erreur création du match : " + error.message);
+  }
+  return;
+}
+alert("Match créé avec succès !"); ouvrir13("live");
+await chargerAutorisations();
+await chargerMatchsAdmin();
+document.getElementById("select-competition")
+  .dispatchEvent(new Event("change"));
+  });
+
+    
+async function chargerSites() {
+  const { data, error } = await client
+    .from("venues")
+    .select("id, name")
+    .order("name");
+
+  if (error) {
+    alert("Erreur chargement des sites : " + error.message);
+    return;
+  }
+
+  const menu = document.getElementById("select-site");
+
+  menu.innerHTML = '<option value="">Choisir un site</option>';
+
+  data.forEach(site => {
+    const option = document.createElement("option");
+    option.value = site.id;
+    option.textContent = site.name;
+    menu.appendChild(option);
+  });
+}
+
+async function chargerCompetitions(siteId) {
+  const menu = document.getElementById("select-competition");
+
+  menu.innerHTML = '<option value="">Choisir une compétition</option>';
+
+  if (!siteId) return;
+
+  const { data, error } = await client
+    .from("competitions")
+    .select("id,name,is_public")
+    .eq("venue_id", siteId)
+    .order("name");
+
+  if (error) {
+    alert("Erreur chargement des compétitions : " + error.message);
+    return;
+  }
+
+  if (document.getElementById("select-site").value !== siteId) return;
+
+  data.forEach(competition => {
+    const option = document.createElement("option");
+    option.value = competition.id;
+    option.textContent = competition.name;
+    if(session || competition.is_public) menu.appendChild(option);
+  });
+}
+
+document.getElementById("select-site").addEventListener("change", (event) => {
+  matchsActifs = [];
+  el13("info13").textContent="Choisis une compétition.";
+  document.getElementById("conteneur-terrains").style.display = "none";
+  chargerCompetitions(event.target.value);
+});
+let matchsActifs = [];
+
+function creerTerrain(numero) {
+  const modele = document.getElementById("match-terrain-2");
+  const nouveau = modele.cloneNode(true);
+
+  nouveau.id = "match-terrain-" + numero;
+
+  nouveau.querySelectorAll("[id]").forEach(element => {
+    element.id = element.id.replace("2", String(numero));
+  });
+
+  nouveau.querySelector("#terrain" + numero).textContent =
+    "Terrain " + numero;
+
+  nouveau.querySelector("tbody").replaceChildren();
+
+  document.getElementById("conteneur-terrains").appendChild(nouveau);
+nouveau.style.display = ""; nouveau.dataset.etat=""; nouveau.classList.add("masque13");
+
+nouveau.querySelector("#btn-terrain" + numero + "-joueur1")
+.addEventListener("click", () => ajouterPoint(1, numero));
+
+nouveau.querySelector("#btn-terrain" + numero + "-joueur2")
+.addEventListener("click", () => ajouterPoint(2, numero));
+
+nouveau.querySelector("#btn-annuler" + numero)
+.addEventListener("click", () => annulerPoint(numero));
+}
+
+async function chargerMatchs(competitionId)
+ {
+  if (!competitionId) return;
+
+  const { data, error } = await client
+    .from("matches")
+    .select("id, court_name, status, created_at")
+.eq("competition_id", competitionId)
+.order("court_name")
+.order("created_at", { ascending: false })
+.order("id");
+  if (error) {
+    alert("Erreur chargement des matchs : " + error.message);
+    return;
+  }
+
+ if (document.getElementById("select-competition").value !== competitionId) return;
+matchsActifs = data;
+const filtreTerrain13=document.getElementById("terrain13"); const ancien13=filtreTerrain13.value; filtreTerrain13.replaceChildren(new Option("Tous les terrains","")); [...new Set(data.map(m=>m.court_name).filter(Boolean))].forEach(n=>filtreTerrain13.add(new Option(n,n))); filtreTerrain13.value=ancien13; if(filtreTerrain13.selectedIndex<0)filtreTerrain13.selectedIndex=0;
+document.getElementById("conteneur-terrains").style.display = "";
+
+
+MATCH_ID_1 = data[0]?.id || null;
+MATCH_ID_2 = data[1]?.id || null;
+
+const conteneur = document.getElementById("conteneur-terrains");
+
+conteneur.querySelectorAll(".match").forEach(bloc => {
+  const index = Number(bloc.id.replace("match-terrain-", "")) - 1;
+  bloc.dataset.etat=""; bloc.classList.add("masque13");
+  if (index >= 2) {
+    bloc.remove();
+  } else {
+    bloc.style.display = index < data.length ? "" : "none";
+  }
+});
+
+for (let i = 3; i <= data.length; i++) {
+  creerTerrain(i);
+}
+
+await abonnerMatchs();
+
+for (let i = 0; i < data.length; i++) {
+  await actualiserTerrain(i + 1, data[i].id);
+}}
+
+document.getElementById("select-competition")
+  .addEventListener("change", (event) => {
+    if (!event.target.value) {
+      matchsActifs = [];
+      document.getElementById("conteneur-terrains").style.display = "none";
+      return;
+    }
+    chargerMatchs(event.target.value);
+  });
+
+await chargerSites();
+
+async function actualiserTerrain(terrain, matchId) {
+  if (!matchId) return;
+
+  const { data, error } = await client
+    .from("matches")
+    .select("id, court_name, status, created_at, score, scoring_format, joueur1:players!matches_player1_id_fkey(full_name,ranking), joueur2:players!matches_player2_id_fkey(full_name,ranking)")
+    .eq("id", matchId)
+    .single();
+
+  if (error) {
+    status.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+if (matchsActifs[terrain - 1]?.id !== matchId) return;
+
+afficher(data, terrain);  status.textContent = "Score chargé";
+}
+
+async function actualiser() {
+  await actualiserTerrain(1, MATCH_ID_1);
+}
+
+async function actualiserTerrain2() {
+  await actualiserTerrain(2, MATCH_ID_2);
+}
+
+      let canalTerrain1 = null;
+let canalTerrain2 = null;
+
+let canauxMatchs = [];
+
+async function abonnerMatchs() {
+  for (const canal of canauxMatchs) {
+    await client.removeChannel(canal);
+  }
+
+  canauxMatchs = [];
+
+  const liste = matchsActifs;
+
+  liste.forEach((match, index) => {
+    const terrain = index + 1;
+
+    const canal = client.channel("score-direct-" + match.id)
+      .on("postgres_changes", {
+        event: "UPDATE",
+        schema: "public",
+        table: "matches",
+        filter: "id=eq." + match.id
+      }, () => actualiserTerrain(terrain, match.id))
+      .subscribe();
+
+    canauxMatchs.push(canal);
+  });
+}
+await abonnerMatchs();
+async function annulerPoint(terrain) {
+
+  const matchId = matchsActifs[terrain - 1]?.id;
+
+  if (!matchId) return;
+
+  if (!peutSaisirMatch(matchId)) {
+    alert("Vous n'êtes pas autorisé à annuler un point.");
+    return;
+  }
+
+  if (!confirm("Annuler le dernier point de ce match ?")) {
+    return;
+  }
+
+  const bouton = document.getElementById("btn-annuler" + terrain);
+  bouton.disabled = true;
+
+  try {
+    const { data, error } = await client.rpc(
+      "tennis_undo_last_point",
+      {
+        p_match_id: matchId
+      }
+    );
+
+    if (error) {
+      alert("Erreur : " + error.message);
+      return;
+    }
+
+  } finally {
+    await actualiserTerrain(terrain, matchId);
+  }
+}
+
+document.getElementById("btn-annuler1").addEventListener("click", () => {
+  annulerPoint(1);
+});
+
+document.getElementById("btn-annuler2").addEventListener("click", () => {
+  annulerPoint(2);
+});
+  const saisies13 = new Set();
+  async function ajouterPoint(joueur, terrain = 1) {
+
+  const matchId = matchsActifs[terrain - 1]?.id;
+
+  if (!matchId) return;
+
+  if (!peutSaisirMatch(matchId)) {
+    alert("Vous n'êtes pas autorisé à saisir les points.");
+    return;
+  }
+
+  if(saisies13.has(matchId)) return;
+  saisies13.add(matchId);
+  try {
+  const { data, error } = await client.rpc(
+    "tennis_add_point_live",
+    {
+      p_match_id: matchId,
+      p_winner: joueur
+    }
+  );
+
+  if (error) {
+    status.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  await actualiserTerrain(terrain, matchId);
+  } finally { saisies13.delete(matchId); }
+}
+  document.getElementById("btn-joueur1").addEventListener("click", () => {
+    ajouterPoint(1);
+  });
+
+  document.getElementById("btn-joueur2").addEventListener("click", () => {
+    ajouterPoint(2);
+  });
+document.getElementById("btn-terrain2-joueur1").addEventListener("click", () => {
+  ajouterPoint(1, 2);
+});
+
+document.getElementById("btn-terrain2-joueur2").addEventListener("click", () => {
+  ajouterPoint(2, 2);
+});
+if (!session) {
+  const site = el13("select-site");
+  if (site.options.length === 2) { site.selectedIndex=1; await chargerCompetitions(site.value); }
+  const comp=el13("select-competition");
+  if(comp.options.length===2){comp.selectedIndex=1; await chargerMatchs(comp.value);}
+  // Recheck visibility and refresh scores even if Realtime is unavailable.
+  let busy=false;
+  setInterval(async()=>{if(busy)return; busy=true; try {
+    const siteId=site.value, compId=comp.value;
+    if(!siteId)return;
+    await chargerCompetitions(siteId);
+    if(site.value!==siteId)return;
+    if([...comp.options].some(o=>o.value===compId)){comp.value=compId;if(compId)await chargerMatchs(compId);}
+    else {matchsActifs=[]; el13("conteneur-terrains").style.display="none"; filtrer13();}
+  } catch(e){console.error(e);} finally{busy=false;}}, 10000);
+}
+
+
+}
+    document.addEventListener("DOMContentLoaded", () => {
+      demarrer().catch(error => {
+        console.error(error);
+        status.textContent = "Erreur de démarrage : " + error.message;
+      });
+    }, { once: true });
+  </script>
+<section id="admin-panel" hidden
+style="background:#223249; padding:25px; border-radius:16px; max-width:800px; margin:25px auto;">
+
+<h2 style="color:#60d9b5;">
+⚙️ Gestion des autorisations
+</h2>
+
+<label>Utilisateur</label>
+<select id="admin-user" style="width:100%; padding:12px; margin:10px 0;">
+<option value="">Choisir un utilisateur</option>
+</select>
+
+<label>Match</label>
+<select id="admin-match" style="width:100%; padding:12px; margin:10px 0;">
+<option value="">Choisir un match</option>
+</select>
+
+<button id="admin-autoriser"
+style="background:#16a34a; color:white; padding:15px;">
+Autoriser la saisie du score
+</button>
+
+<button id="admin-interdire"
+style="background:#b91c1c; color:white; padding:15px;">
+Interdire la saisie du score
+</button>
+
+<p id="admin-message"></p><hr><h2>Diffusion publique des compétitions</h2><div id="diffusion-liste"></div>
+
+</section>
+
+</body>
+</html>
