@@ -142,11 +142,13 @@ td:first-child {
 #terrain13 option {color:#172338;background:white}
 #connexion-etat {color:#65dfb3;font-weight:bold}
 @media(max-width:600px){#recherche13,#terrain13{width:100%;min-width:0}}
+
+#flic15 {text-align:left;margin-top:24px} #flic15 h2{color:#65dfb3} #flic15 button{padding:10px 14px;border:1px solid #52647e;border-radius:8px;background:#344963;color:white;cursor:pointer} #flic15 input,#flic15 select{width:100%;max-width:100%;padding:10px;border-radius:8px;margin:5px 0 12px;color:#172338;background:white} .flic-card{border:1px solid #52647e;border-radius:12px;padding:15px;margin:12px 0;overflow-wrap:anywhere} .flic-actions{display:flex;flex-wrap:wrap;gap:8px} #flic-message{white-space:pre-wrap;overflow-wrap:anywhere} #flic-form{border:1px solid #65dfb3;border-radius:12px;padding:15px;margin:12px 0} #flic15 fieldset{border:0;padding:0;margin:0;min-width:0}
 </style>
 </head>
 <body>
   <h1>🎾 TC ST BONNET</h1>
-  <h2>LIVE SCORE — V14.1</h2>
+  <h2>LIVE SCORE — V15.1</h2>
 <input id="email-connexion" type="email" placeholder="Adresse e-mail">
 <input id="motdepasse-connexion" type="password" placeholder="Mot de passe">
  <button id="btn-connexion" type="button">
@@ -677,6 +679,41 @@ async function chargerDiffusion(){
  if(error){alert(error.message);b.disabled=false;return;} await chargerDiffusion();};row.append(b);l.append(row);}
 }
 await chargerDiffusion();
+
+// V15.1 — administration des boutons, via RPC uniquement.
+if (roleUtilisateur === 'admin' && session) {
+ const $ = el13;
+ $('flic15').hidden=false;
+ let buttons=[], matches=[], mode='', selected=null, busy=false;
+ const msg=(t,err=false)=>{$('flic-message').textContent=t;$('flic-message').style.color=err?'#fca5a5':'#65dfb3';};
+ const rpc=async(name,args={})=>{const {data,error}=await client.rpc(name==='set_enabled'?'tennis_admin_set_button_enabled_v1':'tennis_admin_'+name+'_button'+(name==='list'?'s':'')+'_v1',args);if(error)throw error;return data;};
+ function closeForm(){ $('flic-form').hidden=true; mode=''; selected=null; }
+ function action(parent,label,fn,disabled=false){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=disabled;b.onclick=fn;parent.append(b);}
+ function render(){
+  $('flic-summary').textContent=`${buttons.length} bouton(s) · ${buttons.filter(b=>b.assignment_id).length} affecté(s) · ${buttons.filter(b=>!b.enabled).length} désactivé(s)`;
+  const list=$('flic-list');list.replaceChildren();
+  for(const b of buttons){const card=document.createElement('div');card.className='flic-card';const h=document.createElement('h3');h.textContent=b.button_code+' — '+b.label;card.append(h);
+   for(const t of [b.enabled?'Activé':'Désactivé',b.assignment_id?`${b.competition_name||''} · ${b.court_name||''} · Joueur ${b.player_slot} · ${b.match_status||''}`:'Aucune affectation',b.hardware_identifier?'Identifiant : '+b.hardware_identifier:'Identifiant matériel non renseigné']){const p=document.createElement('p');p.textContent=t;card.append(p);}
+   const a=document.createElement('div');a.className='flic-actions';card.append(a);
+   action(a,'Modifier',()=>openForm('update',b));
+   action(a,b.enabled?'Désactiver':'Activer',()=>{if(confirm((b.enabled?'Désactiver ':'Activer ')+b.button_code+' ?'))run(()=>rpc('set_enabled',{p_button_id:b.id,p_enabled:!b.enabled}));});
+   if(b.assignment_id)action(a,'Libérer',()=>{if(confirm('Libérer '+b.button_code+' ? Le score ne sera pas modifié.'))run(()=>rpc('release',{p_assignment_id:b.assignment_id}));});
+   else action(a,'Affecter',()=>openForm('assign',b),!b.enabled);
+   list.append(card);
+  }
+ }
+ async function refresh(){const data=await rpc('list');if(!Array.isArray(data))throw new Error('Liste des boutons inattendue');buttons=data;render();}
+ async function run(fn,mutation=true){if(busy)return;busy=true;$('flic-controls').disabled=true;msg('Chargement…');let done=false;try{await fn();done=true;if(mutation)closeForm();await refresh();msg(mutation?'Opération enregistrée.':'Liste actualisée.');}catch(e){msg((done&&mutation?'Opération enregistrée, actualisation impossible : ':'Erreur : ')+(e.message||e),true);}finally{busy=false;$('flic-controls').disabled=false;}}
+ async function openForm(kind,b=null){if(busy)return;closeForm();mode=kind;selected=b;$('flic-form-title').textContent=kind==='assign'?'Affecter '+b.button_code:kind==='update'?'Modifier '+b.button_code:'Ajouter un bouton';const assign=kind==='assign';$('flic-ident').hidden=assign;$('flic-assignment').hidden=!assign;for(const id of ['flic-code','flic-label','flic-hardware'])$(id).disabled=assign;for(const id of ['flic-match','flic-slot'])$(id).disabled=!assign;$('flic-code').required=!assign;$('flic-label').required=!assign;$('flic-code').readOnly=!!(b&&(b.enabled||b.assignment_id));$('flic-hardware').readOnly=$('flic-code').readOnly;$('flic-code').value=b?.button_code||'';$('flic-label').value=b?.label||'';$('flic-hardware').value=b?.hardware_identifier||'';msg('');
+ if(assign){busy=true;$('flic-controls').disabled=true;try{const {data,error}=await client.from('matches').select('id,court_name,status,competition_id,competition:competitions(name),site:venues(name),joueur1:players!matches_player1_id_fkey(full_name),joueur2:players!matches_player2_id_fkey(full_name)').in('status',['scheduled','live']).order('court_name');if(error)throw error;matches=data||[];$('flic-match').replaceChildren(new Option('Choisir un match',''));for(const m of matches)$('flic-match').add(new Option([m.site?.name,m.competition?.name,m.court_name,m.joueur1?.full_name+' / '+m.joueur2?.full_name,m.status].filter(Boolean).join(' · '),m.id));slots();}catch(e){closeForm();msg(e.message||String(e),true);return;}finally{busy=false;$('flic-controls').disabled=false;}}
+ $('flic-form').hidden=false;$('flic-form').scrollIntoView({block:'nearest'});
+ }
+ function slots(){const m=matches.find(x=>x.id===$('flic-match').value);$('flic-slot').replaceChildren(new Option('Choisir un joueur',''));if(m)for(const n of [1,2]){const occupied=buttons.some(b=>b.match_id===m.id&&b.player_slot===n&&b.assignment_id);const o=new Option('Joueur '+n+' — '+(m['joueur'+n]?.full_name||'')+(occupied?' (déjà affecté)':''),String(n));o.disabled=occupied;$('flic-slot').add(o);}}
+ $('flic-match').onchange=slots;$('flic-add').onclick=()=>openForm('create');$('flic-cancel').onclick=closeForm;$('flic-refresh').onclick=()=>{closeForm();run(async()=>{},false);};
+ $('flic-form').onsubmit=e=>{e.preventDefault();if(busy)return;if(mode==='assign'){const m=$('flic-match').value,n=Number($('flic-slot').value);if(!m||![1,2].includes(n)){msg('Choisis un match et un joueur.',true);return;}run(()=>rpc('assign',{p_button_id:selected.id,p_match_id:m,p_player_slot:n}));}else if(mode==='create'||mode==='update'){const args={p_button_code:$('flic-code').value.trim().toUpperCase(),p_label:$('flic-label').value.trim(),p_hardware_identifier:$('flic-hardware').value.trim()||null};if(mode==='update')args.p_button_id=selected.id;const kind=mode;run(()=>rpc(kind,args));}};
+ const navAdmin=document.querySelector('#nav13 button[data-page="admin"]');if(navAdmin)navAdmin.addEventListener('click',()=>{if(!busy){closeForm();run(async()=>{},false);}});
+}
+
 const boutonAdmin13 = document.querySelector('#nav13 button[data-page="admin"]');
 if (boutonAdmin13) boutonAdmin13.addEventListener("click", async () => {
   el13("admin-message").textContent = "Chargement…";
@@ -1190,7 +1227,7 @@ Interdire la saisie du score
 
 <p id="admin-message"></p><hr><h2>Diffusion publique des compétitions</h2><div id="diffusion-liste"></div>
 
-</section>
+<hr><section id="flic15" hidden><h2>Gestion des boutons physiques</h2><p id="flic-summary"></p><fieldset id="flic-controls"><div class="flic-actions"><button type="button" id="flic-add">+ Ajouter un bouton</button><button type="button" id="flic-refresh">Actualiser</button></div><div id="flic-list"></div><form id="flic-form" hidden><h3 id="flic-form-title"></h3><div id="flic-ident"><label for="flic-code">Code FLIC</label><input id="flic-code" placeholder="FLIC-004" pattern="[Ff][Ll][Ii][Cc]-[0-9]{3,}"><label for="flic-label">Nom du bouton</label><input id="flic-label"><label for="flic-hardware">Identifiant matériel (facultatif)</label><input id="flic-hardware"></div><div id="flic-assignment" hidden><label for="flic-match">Match</label><select id="flic-match"></select><label for="flic-slot">Joueur</label><select id="flic-slot"></select></div><div class="flic-actions"><button type="submit" id="flic-save">Enregistrer</button><button type="button" id="flic-cancel">Annuler</button></div></form></fieldset><p id="flic-message" role="status" aria-live="polite"></p></section></section>
 
 </body>
 </html>
