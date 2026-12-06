@@ -144,11 +144,32 @@ td:first-child {
 @media(max-width:600px){#recherche13,#terrain13{width:100%;min-width:0}}
 
 #flic15 {text-align:left;margin-top:24px} #flic15 h2{color:#65dfb3} #flic15 button{padding:10px 14px;border:1px solid #52647e;border-radius:8px;background:#344963;color:white;cursor:pointer} #flic15 input,#flic15 select{width:100%;max-width:100%;padding:10px;border-radius:8px;margin:5px 0 12px;color:#172338;background:white} .flic-card{border:1px solid #52647e;border-radius:12px;padding:15px;margin:12px 0;overflow-wrap:anywhere} .flic-actions{display:flex;flex-wrap:wrap;gap:8px} #flic-message{white-space:pre-wrap;overflow-wrap:anywhere} #flic-form{border:1px solid #65dfb3;border-radius:12px;padding:15px;margin:12px 0} #flic15 fieldset{border:0;padding:0;margin:0;min-width:0}
+
+.nav13{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.nav13 button{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:90px;padding:14px 8px}.nav13 .nav-icon{font-size:24px}.nav13 .nav-desc{font-size:12px;color:#cbd5e1}.nav13 button[aria-pressed=true]{background:#30465d;box-shadow:inset 0 0 0 1px #65dfb3} @media(max-width:600px){.nav13{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nav13 button{font-size:14px;min-height:82px}}
+.club15{display:block;font-size:.72em;color:#cbd5e1;margin-top:4px;font-weight:normal} #joueurs15{max-width:850px;margin:20px auto;text-align:left} #joueurs15 input,#joueurs15 button{padding:10px;margin:5px;border-radius:8px} #joueurs15 li{overflow-wrap:anywhere} @media(max-width:600px){.match td:first-child,.match th:first-child{width:36%}}
+
+/* V15.4 : lisibilité des scores sur smartphone */
+@media (max-width: 600px) {
+  body { margin: 0; padding: 8px; }
+  .match { padding: 8px; }
+  .match table { table-layout: fixed; width: 100%; }
+  .match th:first-child, .match td:first-child { width: 40%; }
+  .match th { font-size: 12px; padding: 8px 1px; }
+  .match td { font-size: 17px; padding: 12px 1px; line-height: 1.25; border-top: 1px solid #46566e; }
+  .match td:first-child { font-size: 14px; padding-right: 4px; overflow-wrap: anywhere; }
+  .match .rank154 { display: block; font-size: 13px; }
+  .match .club15 { font-size: 12px; line-height: 1.3; }
+  .match td.points { font-size: 18px; }
+  .match button { max-width: 100%; }
+  .match .set-long154 { font-size: 13px; }
+  .match .set-label154 { font-size: 0; }
+  .match .set-label154::after { content: attr(data-short); font-size: 12px; }
+}
 </style>
 </head>
 <body>
   <h1>🎾 TC ST BONNET</h1>
-  <h2>LIVE SCORE — V15.1</h2>
+  <h2>LIVE SCORE — V15.4</h2>
 <input id="email-connexion" type="email" placeholder="Adresse e-mail">
 <input id="motdepasse-connexion" type="password" placeholder="Mot de passe">
  <button id="btn-connexion" type="button">
@@ -159,7 +180,7 @@ style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:
   🔓 Se déconnecter
 </button>
 <p id="connexion-etat" aria-live="polite">Non connecté</p><p id="status">Connexion en attente...</p>
-<nav id="nav13" class="nav13" hidden></nav><h2 id="titre13" hidden></h2><p id="info13" hidden></p><ul id="liste13" hidden></ul>
+<nav id="nav13" class="nav13" hidden></nav><h2 id="titre13" hidden></h2><p id="info13" hidden></p><section id="joueurs15" hidden><label for="recherche-joueurs15">Rechercher un joueur ou un club</label><input id="recherche-joueurs15" type="search"><p id="message-joueurs15" role="status"></p></section><ul id="liste13" hidden></ul>
 <div id="filtres13" style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin:25px auto;" hidden>
 
   <div>
@@ -236,7 +257,7 @@ style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:
     + Créer le match
   </button>
 
-</div><div id="outils13" class="outils13" hidden><input id="recherche13" placeholder="Rechercher un joueur ou un terrain" aria-label="Recherche"><select id="terrain13" aria-label="Filtrer par terrain"><option value="">Tous les terrains</option></select></div><div class="conteneur-terrains" id="conteneur-terrains">
+</div><div id="outils13" class="outils13" hidden><input id="recherche13" placeholder="Rechercher un joueur, un club ou un terrain" aria-label="Recherche"><select id="terrain13" aria-label="Filtrer par terrain"><option value="">Tous les terrains</option></select></div><div class="conteneur-terrains" id="conteneur-terrains">
   <div class="match" id="match-terrain-1">
     <h3 id="tournoi">Match de démonstration</h3>
     <p id="terrain">Terrain 1</p>
@@ -244,9 +265,9 @@ style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:
       <thead>
         <tr>
           <th>Joueur</th>
-<th>Set 1</th>
-<th>Set 2</th>
-<th>Set 3</th>
+<th class="set-label154" data-short="S1" aria-label="Set 1">Set 1</th>
+<th class="set-label154" data-short="S2" aria-label="Set 2">Set 2</th>
+<th class="set-label154" data-short="S3" aria-label="Set 3">Set 3</th>
 <th>Jx</th>
 <th>Pts</th>
         </tr>
@@ -279,9 +300,9 @@ style="padding:14px; font-size:16px; border-radius:12px; background:#92400e; col
     <thead>
       <tr>
         <th>Joueur</th>
-        <th>Set 1</th>
-        <th>Set 2</th>
-        <th>Set 3</th>
+        <th class="set-label154" data-short="S1" aria-label="Set 1">Set 1</th>
+        <th class="set-label154" data-short="S2" aria-label="Set 2">Set 2</th>
+        <th class="set-label154" data-short="S3" aria-label="Set 3">Set 3</th>
         <th>Jx</th>
         <th>Pts</th>
       </tr>
@@ -354,10 +375,19 @@ document.getElementById("nouveau-no-ad").addEventListener("change", actualiserFo
 actualiserFormat();
 
 let page13="home";
+let modifierClub15;
+function afficherJoueurs15(){
+ const l=el13("liste13"), q=el13("recherche-joueurs15").value.trim().toLowerCase();l.replaceChildren();
+ for(const o of Array.from(el13("nouveau-joueur1").options).filter(o=>o.value&&o.textContent.toLowerCase().includes(q))){
+ const li=document.createElement("li");li.textContent=o.textContent;
+ if(roleUtilisateur==="admin"){const b=document.createElement("button");b.type="button";b.textContent="Modifier le club";b.onclick=()=>modifierClub15(o,b);li.append(" ",b);}l.append(li);}
+ l.hidden=false;
+}
+
 const el13=id=>document.getElementById(id);
 function filtrer13(){const q=el13("recherche13").value.trim().toLowerCase(), t=el13("terrain13").value;let n=0;document.querySelectorAll("#conteneur-terrains .match").forEach(b=>{const ok=b.dataset.etat===page13 && (!t||b.dataset.terrain===t)&&(!q||(b.dataset.recherche||"").includes(q));b.classList.toggle("masque13",!ok);if(ok)n++;});const blocs=[...el13("conteneur-terrains").querySelectorAll(".match")];blocs.sort((a,b)=>page13==="finished"?(b.dataset.creation||"").localeCompare(a.dataset.creation||""): (a.dataset.terrain||"").localeCompare(b.dataset.terrain||"","fr",{numeric:true}));blocs.forEach(b=>el13("conteneur-terrains").appendChild(b));if(["live","finished"].includes(page13))el13("info13").textContent=el13("select-competition").value ? n+" match(s) affiché(s)" : "Choisis un site et une compétition.";}
-function ouvrir13(page){page13=page;const titres={home:"Accueil",live:"Matchs en cours",finished:"Matchs terminés",future:"Matchs à venir",create:"Créer un match",sites:"Sites et terrains",players:"Joueurs",competitions:"Compétitions",admin:"Administration"};el13("titre13").textContent=titres[page];el13("titre13").hidden=false;el13("info13").hidden=false;el13("info13").textContent="";el13("liste13").hidden=true;el13("filtres13").hidden=!["live","finished","create","sites","competitions"].includes(page);el13("outils13").hidden=!["live","finished"].includes(page);el13("conteneur-terrains").hidden=!["live","finished"].includes(page);el13("creation-match").style.display=page==="create"&&["admin","coach"].includes(roleUtilisateur)?"block":"none";el13("admin-panel").hidden=page!=="admin"||roleUtilisateur!=="admin";document.querySelectorAll("#nav13 button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===page)));if(page==="home")el13("info13").textContent="Choisis une rubrique dans le menu.";if(page==="future")el13("info13").textContent="Programmation à venir : cette fonction nécessite une prochaine évolution de la base de données.";if(page==="sites"||page==="competitions")el13("info13").textContent="Consulte les sites et compétitions disponibles dans les menus. Gestion détaillée à venir.";if(page==="players"){const l=el13("liste13");l.replaceChildren();Array.from(el13("nouveau-joueur1").options).filter(o=>o.value).forEach(o=>{const li=document.createElement("li");li.textContent=o.textContent;l.append(li);});l.hidden=false;}filtrer13();}
-function initialiser13(){const nav=el13("nav13");const pages=[["home","Accueil"],["live","Matchs en cours"],["future","Matchs à venir"],["finished","Matchs terminés"],["sites","Sites et terrains"],["players","Joueurs"],["competitions","Compétitions"]];if(["admin","coach"].includes(roleUtilisateur))pages.splice(4,0,["create","Créer un match"]);if(roleUtilisateur==="admin")pages.push(["admin","Administration"]);pages.forEach(([p,n])=>{const b=document.createElement("button");b.type="button";b.dataset.page=p;b.textContent=n;b.onclick=()=>ouvrir13(p);nav.append(b);});nav.hidden=false;el13("recherche13").oninput=filtrer13;el13("terrain13").onchange=filtrer13;ouvrir13("home");}
+function ouvrir13(page){page13=page;const titres={home:"Tableau de bord",live:"Scores en direct",finished:"Matchs terminés",future:"Matchs à venir",create:"Créer un match",sites:"Sites et terrains",players:"Joueurs",competitions:"Compétitions",admin:"Administration",flic:"Boutons physiques"};el13("titre13").textContent=titres[page];el13("titre13").hidden=false;el13("info13").hidden=false;el13("info13").textContent="";el13("liste13").hidden=true;el13("filtres13").hidden=!["live","finished","create","sites","competitions"].includes(page);el13("outils13").hidden=!["live","finished"].includes(page);el13("conteneur-terrains").hidden=!["live","finished"].includes(page);el13("creation-match").style.display=page==="create"&&["admin","coach"].includes(roleUtilisateur)?"block":"none";el13("admin-panel").hidden=page!=="admin"||roleUtilisateur!=="admin";el13("flic15").hidden=page!=="flic"||roleUtilisateur!=="admin";document.querySelectorAll("#nav13 button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===page)));if(page==="home")el13("info13").textContent="Choisis une rubrique dans le menu.";if(page==="future")el13("info13").textContent="Programmation à venir : cette fonction nécessite une prochaine évolution de la base de données.";if(page==="sites"||page==="competitions")el13("info13").textContent="Consulte les sites et compétitions disponibles dans les menus. Gestion détaillée à venir.";el13("joueurs15").hidden=page!=="players";if(page==="players") afficherJoueurs15();filtrer13();}
+function initialiser13(){const nav=el13("nav13");const pages=[["home","Tableau de bord","▦","Accueil"],["live","Scores en direct","🎾","Matchs en cours"],["finished","Matchs terminés","🏆","Résultats"],["competitions","Compétitions","🏅","Tournois"],["future","Matchs à venir","📅","Programmation"],["players","Joueurs","👥","Liste et classements"],["sites","Sites et terrains","📍","Installations"]];if(["admin","coach"].includes(roleUtilisateur))pages.splice(4,0,["create","Créer un match","＋","Nouveau match"]);if(roleUtilisateur==="admin")pages.push(["flic","Boutons physiques","◉","Gestion et affectation"],["admin","Administration","⚙","Comptes et autorisations"]);pages.forEach(([p,n,i,d])=>{const b=document.createElement("button");b.type="button";b.dataset.page=p;for(const [v,c] of [[i,"nav-icon"],[n,"nav-name"],[d,"nav-desc"]]){const span=document.createElement("span");span.className=c;span.textContent=v;b.append(span);}b.onclick=()=>ouvrir13(p);nav.append(b);});nav.hidden=false;el13("recherche13").oninput=filtrer13;el13("terrain13").onchange=filtrer13;ouvrir13("home");}
 const reouvertures14 = new Set();
 let reouvrirMatch14;
 function afficher(match, terrain = 1) {   
@@ -369,7 +399,7 @@ const bloc13 = document.getElementById("match-terrain-"+terrain);
 bloc13.dataset.etat = matchTermine ? "finished" : (match.status === "live" || match.status === "in_progress" ? "live" : "other");
 bloc13.dataset.terrain = match.court_name || "";
 bloc13.dataset.creation = match.created_at || "";
-bloc13.dataset.recherche = [match.court_name,match.joueur1?.full_name,match.joueur2?.full_name].join(" ").toLowerCase();
+bloc13.dataset.recherche = [match.court_name,match.joueur1?.full_name,match.joueur2?.full_name,match.joueur1?.club_name,match.joueur2?.club_name].join(" ").toLowerCase();
 let format13 = bloc13.querySelector(".format13"); if(!format13){format13=document.createElement("p");format13.className="format13";bloc13.querySelector("h3").after(format13);}
 const f13=match.scoring_format||{};format13.textContent=f13.tiebreak_only ? "Super tie-break seul" : `${f13.games_per_set ?? 6} jeux/set · TB à ${f13.tiebreak_at ?? f13.games_per_set ?? 6}/${f13.tiebreak_at ?? f13.games_per_set ?? 6}${f13.no_ad ? " · No Ad" : ""}${f13.final_super_tiebreak ? " · STB décisif" : ""}`;
 let boutonReouvrir = bloc13.querySelector('.reouvrir14');
@@ -485,6 +515,11 @@ if (matchTermine && vainqueur === i + 1) {
 [nom, ...scoresSets[i], jeux[i], pointsAffiches[i]].forEach((val, j) => {
           const cellule = document.createElement("td");
           cellule.textContent = val;
+           if(j===0){
+             const joueur=[match.joueur1,match.joueur2][i];
+             if(joueur){cellule.textContent=joueur.full_name+" ";const rank=document.createElement("span");rank.className="rank154";rank.textContent="("+(joueur.ranking||"NC")+")";cellule.append(rank);}
+             const club=joueur?.club_name;if(club){const span=document.createElement("span");span.className="club15";span.textContent=club;cellule.append(span);}
+           } else if(j>=1 && j<=3 && String(val).length>3){cellule.classList.add("set-long154");}
           if (j === 5) cellule.className = "points";
           ligne.appendChild(cellule);
         });
@@ -573,7 +608,7 @@ if (data.role === "spectator") {
 if (session) await verifierRole();
 else { roleUtilisateur = "spectator"; document.body.classList.add("mode-spectateur"); }
 initialiser13();
-el13("connexion-etat").textContent = roleUtilisateur ? "Connecté — " + ({admin:"Administrateur",coach:"Entraîneur",spectator:"Spectateur"}[roleUtilisateur] || roleUtilisateur) : "Connecté — rôle indisponible";
+el13("connexion-etat").textContent = roleUtilisateur ? "Connecté — " + ({admin:"Administrateur",coach:"Entraîneur",spectator:"Spectateur",player:"Joueur"}[roleUtilisateur] || roleUtilisateur) : "Connecté — rôle indisponible";
 if(session) { for(const id of ["email-connexion","motdepasse-connexion","btn-connexion"]) el13(id).hidden=true; } else { el13("connexion-etat").textContent="Mode spectateur — sans connexion"; ouvrir13("live"); }
 status.textContent = session ? "Connexion établie" : "Consultation publique";
 document.getElementById("conteneur-terrains").style.display = "none";
@@ -627,7 +662,7 @@ async function chargerUtilisateursAdmin() {
     const option = document.createElement("option");
     option.value = utilisateur.id;
     option.textContent =
-      (utilisateur.display_name || utilisateur.id) + " (" + utilisateur.role + ")";
+      (utilisateur.display_name || utilisateur.id) + " (" + ({admin:"Administrateur",coach:"Entraîneur",player:"Joueur",spectator:"Spectateur"}[utilisateur.role] || utilisateur.role) + ")";
     liste.appendChild(option);
   });
 }
@@ -674,7 +709,7 @@ async function chargerDiffusion(){
  for(const c of data){const row=document.createElement("p"), b=document.createElement("button");
  row.append(document.createTextNode(c.name+" — "+(c.is_public?"Publique":"Privée")+" "));
  b.textContent=c.is_public?"Rendre privée":"Rendre publique";
- b.onclick=async()=>{if(!c.is_public&&!confirm("Confirmer que les noms, classements et scores de cette compétition peuvent être diffusés publiquement ?"))return;
+ b.onclick=async()=>{if(!c.is_public&&!confirm("Confirmer que les noms, clubs, classements et scores de cette compétition peuvent être diffusés publiquement ?"))return;
  b.disabled=true; const {error}=await client.rpc("tennis_set_competition_public",{p_competition_id:c.id,p_is_public:!c.is_public});
  if(error){alert(error.message);b.disabled=false;return;} await chargerDiffusion();};row.append(b);l.append(row);}
 }
@@ -683,7 +718,7 @@ await chargerDiffusion();
 // V15.1 — administration des boutons, via RPC uniquement.
 if (roleUtilisateur === 'admin' && session) {
  const $ = el13;
- $('flic15').hidden=false;
+ $('flic15').hidden=true;
  let buttons=[], matches=[], mode='', selected=null, busy=false;
  const msg=(t,err=false)=>{$('flic-message').textContent=t;$('flic-message').style.color=err?'#fca5a5':'#65dfb3';};
  const rpc=async(name,args={})=>{const {data,error}=await client.rpc(name==='set_enabled'?'tennis_admin_set_button_enabled_v1':'tennis_admin_'+name+'_button'+(name==='list'?'s':'')+'_v1',args);if(error)throw error;return data;};
@@ -711,7 +746,7 @@ if (roleUtilisateur === 'admin' && session) {
  function slots(){const m=matches.find(x=>x.id===$('flic-match').value);$('flic-slot').replaceChildren(new Option('Choisir un joueur',''));if(m)for(const n of [1,2]){const occupied=buttons.some(b=>b.match_id===m.id&&b.player_slot===n&&b.assignment_id);const o=new Option('Joueur '+n+' — '+(m['joueur'+n]?.full_name||'')+(occupied?' (déjà affecté)':''),String(n));o.disabled=occupied;$('flic-slot').add(o);}}
  $('flic-match').onchange=slots;$('flic-add').onclick=()=>openForm('create');$('flic-cancel').onclick=closeForm;$('flic-refresh').onclick=()=>{closeForm();run(async()=>{},false);};
  $('flic-form').onsubmit=e=>{e.preventDefault();if(busy)return;if(mode==='assign'){const m=$('flic-match').value,n=Number($('flic-slot').value);if(!m||![1,2].includes(n)){msg('Choisis un match et un joueur.',true);return;}run(()=>rpc('assign',{p_button_id:selected.id,p_match_id:m,p_player_slot:n}));}else if(mode==='create'||mode==='update'){const args={p_button_code:$('flic-code').value.trim().toUpperCase(),p_label:$('flic-label').value.trim(),p_hardware_identifier:$('flic-hardware').value.trim()||null};if(mode==='update')args.p_button_id=selected.id;const kind=mode;run(()=>rpc(kind,args));}};
- const navAdmin=document.querySelector('#nav13 button[data-page="admin"]');if(navAdmin)navAdmin.addEventListener('click',()=>{if(!busy){closeForm();run(async()=>{},false);}});
+ const navAdmin=document.querySelector('#nav13 button[data-page="flic"]');if(navAdmin)navAdmin.addEventListener('click',()=>{if(!busy){closeForm();run(async()=>{},false);}});
 }
 
 const boutonAdmin13 = document.querySelector('#nav13 button[data-page="admin"]');
@@ -772,7 +807,7 @@ document.getElementById("admin-interdire")
   async function chargerJoueurs() {
   const { data, error } = await client
     .from("players")
-    .select("id, full_name, ranking")
+    .select("id, full_name, ranking, club_name")
     .order("full_name");
 
   if (error) {
@@ -787,12 +822,22 @@ document.getElementById("admin-interdire")
     data.forEach(joueur => {
       const option = document.createElement("option");
       option.value = joueur.id;
-      option.textContent = joueur.full_name + " (" + (joueur.ranking || "NC") + ")";
+      option.textContent = joueur.full_name + " (" + (joueur.ranking || "NC") + ")" + (joueur.club_name ? " — " + joueur.club_name : "");
+       option.dataset.club = joueur.club_name || "";
       select.appendChild(option);
     });
   });
 }
 
+modifierClub15=async(o,b)=>{
+ if(roleUtilisateur!=="admin"||!session)return;
+ const club=prompt("Nom du club (vide pour effacer, si autorisé par le serveur)",o.dataset.club||"");if(club===null)return;
+ b.disabled=true;const msg=el13("message-joueurs15");
+ try{const {error}=await client.rpc("tennis_admin_update_player_club_v1",{p_player_id:o.value,p_club_name:club.trim()});if(error)throw error;
+ msg.textContent="Club enregistré. Actualisation…";await chargerJoueurs();if(page13==="players")afficherJoueurs15();for(let i=0;i<matchsActifs.length;i++)await actualiserTerrain(i+1,matchsActifs[i].id);msg.textContent="Club enregistré.";
+ }catch(e){msg.textContent="Erreur : "+(e.message||e);}finally{b.disabled=false;}
+};
+el13("recherche-joueurs15").oninput=afficherJoueurs15;
 await chargerJoueurs();
 
 document.getElementById("btn-creer-match")
@@ -1032,7 +1077,7 @@ async function actualiserTerrain(terrain, matchId) {
 
   const { data, error } = await client
     .from("matches")
-    .select("id, court_name, status, created_at, score, scoring_format, joueur1:players!matches_player1_id_fkey(full_name,ranking), joueur2:players!matches_player2_id_fkey(full_name,ranking)")
+    .select("id, court_name, status, created_at, score, scoring_format, joueur1:players!matches_player1_id_fkey(full_name,ranking,club_name), joueur2:players!matches_player2_id_fkey(full_name,ranking,club_name)")
     .eq("id", matchId)
     .single();
 
@@ -1227,7 +1272,7 @@ Interdire la saisie du score
 
 <p id="admin-message"></p><hr><h2>Diffusion publique des compétitions</h2><div id="diffusion-liste"></div>
 
-<hr><section id="flic15" hidden><h2>Gestion des boutons physiques</h2><p id="flic-summary"></p><fieldset id="flic-controls"><div class="flic-actions"><button type="button" id="flic-add">+ Ajouter un bouton</button><button type="button" id="flic-refresh">Actualiser</button></div><div id="flic-list"></div><form id="flic-form" hidden><h3 id="flic-form-title"></h3><div id="flic-ident"><label for="flic-code">Code FLIC</label><input id="flic-code" placeholder="FLIC-004" pattern="[Ff][Ll][Ii][Cc]-[0-9]{3,}"><label for="flic-label">Nom du bouton</label><input id="flic-label"><label for="flic-hardware">Identifiant matériel (facultatif)</label><input id="flic-hardware"></div><div id="flic-assignment" hidden><label for="flic-match">Match</label><select id="flic-match"></select><label for="flic-slot">Joueur</label><select id="flic-slot"></select></div><div class="flic-actions"><button type="submit" id="flic-save">Enregistrer</button><button type="button" id="flic-cancel">Annuler</button></div></form></fieldset><p id="flic-message" role="status" aria-live="polite"></p></section></section>
+</section><section id="flic15" hidden style="background:#223249;padding:20px;border-radius:16px;max-width:800px;margin:25px auto;"><h2>Gestion des boutons physiques</h2><p id="flic-summary"></p><fieldset id="flic-controls"><div class="flic-actions"><button type="button" id="flic-add">+ Ajouter un bouton</button><button type="button" id="flic-refresh">Actualiser</button></div><div id="flic-list"></div><form id="flic-form" hidden><h3 id="flic-form-title"></h3><div id="flic-ident"><label for="flic-code">Code FLIC</label><input id="flic-code" placeholder="FLIC-004" pattern="[Ff][Ll][Ii][Cc]-[0-9]{3,}"><label for="flic-label">Nom du bouton</label><input id="flic-label"><label for="flic-hardware">Identifiant matériel (facultatif)</label><input id="flic-hardware"></div><div id="flic-assignment" hidden><label for="flic-match">Match</label><select id="flic-match"></select><label for="flic-slot">Joueur</label><select id="flic-slot"></select></div><div class="flic-actions"><button type="submit" id="flic-save">Enregistrer</button><button type="button" id="flic-cancel">Annuler</button></div></form></fieldset><p id="flic-message" role="status" aria-live="polite"></p></section>
 
 </body>
 </html>
