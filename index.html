@@ -165,11 +165,22 @@ td:first-child {
   .match .set-label154 { font-size: 0; }
   .match .set-label154::after { content: attr(data-short); font-size: 12px; }
 }
+/* V15.5 : partenaires de double */
+.match .partenaire155 { display:block; margin-top:10px; padding-top:8px; border-top:1px solid #52647e; }
+.match .type155 { font-size:14px; color:#a7c9e8; font-weight:bold; }
+
+#future156{max-width:1000px;margin:20px auto;text-align:left} #future156 .outils13{justify-content:flex-start} #future156 button,#future156 input,#future156 select{padding:10px;border-radius:8px;max-width:100%} #future156 button{background:#176d48;color:white;border:1px solid #65dfb3;cursor:pointer} .future-card156{background:#243550;border:1px solid #52647e;border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere} .future-card156 h3{margin:0 0 10px;color:#65dfb3} .future-card156 p{margin:8px 0}
+#public159 select,#public159 button,#public-open159{padding:12px;border-radius:8px;font-size:16px;max-width:100%} #public-open159{background:#65dfb3;color:#101c32;border:0;margin:12px;cursor:pointer} #public159 .match{overflow-wrap:anywhere} #public159 .match table{table-layout:fixed} #public159 .match td:first-child,#public159 .match th:first-child{width:42%}
+#public159 .public-player + .public-player {border-top:1px solid #53657b;margin-top:8px;padding-top:8px}
+#public159 .public-live {color:#65dfb3;font-weight:bold}
+#public159 .public-player .rank154 {display:inline;white-space:nowrap}
+
+.conflicts1593 {margin-top:14px;padding:12px;border:2px solid #f59e0b;border-radius:12px;background:#422b12;color:#fff4db;overflow-wrap:anywhere;} .conflict-item1593 h3 {color:#fbbf24;} .conflict-item1593 button {display:block;width:100%;margin:8px 0;padding:12px;background:#166534;color:white;border-radius:8px;} .conflict-item1593 button:last-child {background:#9f1239;} .conflict-item1593 button:disabled {opacity:.5;}
 </style>
 </head>
 <body>
   <h1>🎾 TC ST BONNET</h1>
-  <h2>LIVE SCORE — V15.4</h2>
+  <h2>LIVE SCORE — V15.9.4 MULTISITE</h2>
 <input id="email-connexion" type="email" placeholder="Adresse e-mail">
 <input id="motdepasse-connexion" type="password" placeholder="Mot de passe">
  <button id="btn-connexion" type="button">
@@ -180,6 +191,9 @@ style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:
   🔓 Se déconnecter
 </button>
 <p id="connexion-etat" aria-live="polite">Non connecté</p><p id="status">Connexion en attente...</p>
+<button id="public-open159" type="button" hidden>👁 Accès spectateur</button>
+<section id="public159" hidden>
+<h2>Espace spectateur</h2><div class="outils13"><select id="public-comp159" aria-label="Compétition"></select><select id="public-site159" aria-label="Site"></select><select id="public-filter159" aria-label="Statut"><option value="all">Tous les matchs</option><option value="live">En direct</option><option value="scheduled">À venir</option><option value="finished">Terminés</option></select><button id="public-refresh159">Actualiser</button></div><p id="public-msg159" role="status"></p><div id="public-list159" class="conteneur-terrains"></div></section>
 <nav id="nav13" class="nav13" hidden></nav><h2 id="titre13" hidden></h2><p id="info13" hidden></p><section id="joueurs15" hidden><label for="recherche-joueurs15">Rechercher un joueur ou un club</label><input id="recherche-joueurs15" type="search"><p id="message-joueurs15" role="status"></p></section><ul id="liste13" hidden></ul>
 <div id="filtres13" style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; margin:25px auto;" hidden>
 
@@ -198,7 +212,7 @@ style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:
   </div>
 
 </div>
-<div id="creation-match" style="background:#22334d; padding:20px; border-radius:15px; max-width:650px; margin:25px auto; display:none;">
+<section id="future156" hidden><div class="outils13"><input id="future-date156" type="date" aria-label="Filtrer par date"><select id="future-court156" aria-label="Filtrer par court"><option value="">Tous les courts</option></select><input id="future-search156" type="search" placeholder="Joueur ou club" aria-label="Rechercher un joueur ou club"><button id="future-refresh156" type="button">Actualiser</button></div><p id="future-msg156" role="status"></p><div id="future-list156"></div></section><div id="creation-match" style="background:#22334d; padding:20px; border-radius:15px; max-width:650px; margin:25px auto; display:none;">
 
   <h2 style="color:#63dfb4; text-align:center;">
     Créer un match
@@ -375,6 +389,7 @@ document.getElementById("nouveau-no-ad").addEventListener("change", actualiserFo
 actualiserFormat();
 
 let page13="home";
+let chargerFuture156=()=>{}, chargerScores156=()=>{};
 let modifierClub15;
 function afficherJoueurs15(){
  const l=el13("liste13"), q=el13("recherche-joueurs15").value.trim().toLowerCase();l.replaceChildren();
@@ -386,10 +401,32 @@ function afficherJoueurs15(){
 
 const el13=id=>document.getElementById(id);
 function filtrer13(){const q=el13("recherche13").value.trim().toLowerCase(), t=el13("terrain13").value;let n=0;document.querySelectorAll("#conteneur-terrains .match").forEach(b=>{const ok=b.dataset.etat===page13 && (!t||b.dataset.terrain===t)&&(!q||(b.dataset.recherche||"").includes(q));b.classList.toggle("masque13",!ok);if(ok)n++;});const blocs=[...el13("conteneur-terrains").querySelectorAll(".match")];blocs.sort((a,b)=>page13==="finished"?(b.dataset.creation||"").localeCompare(a.dataset.creation||""): (a.dataset.terrain||"").localeCompare(b.dataset.terrain||"","fr",{numeric:true}));blocs.forEach(b=>el13("conteneur-terrains").appendChild(b));if(["live","finished"].includes(page13))el13("info13").textContent=el13("select-competition").value ? n+" match(s) affiché(s)" : "Choisis un site et une compétition.";}
-function ouvrir13(page){page13=page;const titres={home:"Tableau de bord",live:"Scores en direct",finished:"Matchs terminés",future:"Matchs à venir",create:"Créer un match",sites:"Sites et terrains",players:"Joueurs",competitions:"Compétitions",admin:"Administration",flic:"Boutons physiques"};el13("titre13").textContent=titres[page];el13("titre13").hidden=false;el13("info13").hidden=false;el13("info13").textContent="";el13("liste13").hidden=true;el13("filtres13").hidden=!["live","finished","create","sites","competitions"].includes(page);el13("outils13").hidden=!["live","finished"].includes(page);el13("conteneur-terrains").hidden=!["live","finished"].includes(page);el13("creation-match").style.display=page==="create"&&["admin","coach"].includes(roleUtilisateur)?"block":"none";el13("admin-panel").hidden=page!=="admin"||roleUtilisateur!=="admin";el13("flic15").hidden=page!=="flic"||roleUtilisateur!=="admin";document.querySelectorAll("#nav13 button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===page)));if(page==="home")el13("info13").textContent="Choisis une rubrique dans le menu.";if(page==="future")el13("info13").textContent="Programmation à venir : cette fonction nécessite une prochaine évolution de la base de données.";if(page==="sites"||page==="competitions")el13("info13").textContent="Consulte les sites et compétitions disponibles dans les menus. Gestion détaillée à venir.";el13("joueurs15").hidden=page!=="players";if(page==="players") afficherJoueurs15();filtrer13();}
+function ouvrir13(page){const precedent156=page13;page13=page;const titres={home:"Tableau de bord",live:"Scores en direct",finished:"Matchs terminés",future:"Matchs à venir",create:"Créer un match",sites:"Sites et terrains",players:"Joueurs",competitions:"Compétitions",admin:"Administration",flic:"Boutons physiques"};el13("titre13").textContent=titres[page];el13("titre13").hidden=false;el13("info13").hidden=false;el13("info13").textContent="";el13("liste13").hidden=true;el13("filtres13").hidden=!["live","finished","create","sites","competitions","future"].includes(page);el13("outils13").hidden=!["live","finished"].includes(page);el13("conteneur-terrains").hidden=!["live","finished"].includes(page);el13("creation-match").style.display=page==="create"&&["admin","coach"].includes(roleUtilisateur)?"block":"none";el13("admin-panel").hidden=page!=="admin"||roleUtilisateur!=="admin";el13("flic15").hidden=page!=="flic"||roleUtilisateur!=="admin";document.querySelectorAll("#nav13 button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===page)));if(page==="home")el13("info13").textContent="Choisis une rubrique dans le menu.";el13("future156").hidden=page!=="future";if(page==="future"){el13("info13").textContent="Choisis un site et une compétition.";chargerFuture156();}if(page==="sites"||page==="competitions")el13("info13").textContent="Consulte les sites et compétitions disponibles dans les menus. Gestion détaillée à venir.";el13("joueurs15").hidden=page!=="players";if(page==="players") afficherJoueurs15();filtrer13();if(precedent156==="future"&&["live","finished"].includes(page))chargerScores156();}
 function initialiser13(){const nav=el13("nav13");const pages=[["home","Tableau de bord","▦","Accueil"],["live","Scores en direct","🎾","Matchs en cours"],["finished","Matchs terminés","🏆","Résultats"],["competitions","Compétitions","🏅","Tournois"],["future","Matchs à venir","📅","Programmation"],["players","Joueurs","👥","Liste et classements"],["sites","Sites et terrains","📍","Installations"]];if(["admin","coach"].includes(roleUtilisateur))pages.splice(4,0,["create","Créer un match","＋","Nouveau match"]);if(roleUtilisateur==="admin")pages.push(["flic","Boutons physiques","◉","Gestion et affectation"],["admin","Administration","⚙","Comptes et autorisations"]);pages.forEach(([p,n,i,d])=>{const b=document.createElement("button");b.type="button";b.dataset.page=p;for(const [v,c] of [[i,"nav-icon"],[n,"nav-name"],[d,"nav-desc"]]){const span=document.createElement("span");span.className=c;span.textContent=v;b.append(span);}b.onclick=()=>ouvrir13(p);nav.append(b);});nav.hidden=false;el13("recherche13").oninput=filtrer13;el13("terrain13").onchange=filtrer13;ouvrir13("home");}
 const reouvertures14 = new Set();
+const saisies1592 = new Set();
+const pause1592 = new Map();
+const etatConflit1594 = new Map();
+function occupationScore1594(id) { return saisies1592.has(id) || pause1592.has(id); }
+function verrouScore1592(id) { return occupationScore1594(id) || etatConflit1594.get(id) !== 'clear'; }
+function afficherVerrou1594(match, terrain) {
+  const autorise = match.status === 'live' && match.score?.status !== 'finished' && peutSaisirMatch(match.id);
+  const etat = etatConflit1594.get(match.id);
+  const bloque = !autorise || verrouScore1592(match.id);
+  for (const id of [terrain === 1 ? 'btn-joueur1' : 'btn-terrain'+terrain+'-joueur1', terrain === 1 ? 'btn-joueur2' : 'btn-terrain'+terrain+'-joueur2', 'btn-annuler'+terrain]) {
+    const b = document.getElementById(id); if(b) b.disabled = bloque;
+  }
+  const statut = document.getElementById('statut-terrain'+terrain);
+  if(autorise && statut) {
+    statut.textContent = etat === 'pending' ? '⚠ SCORE VERROUILLÉ — Conflit à résoudre' : etat === 'error' ? '⚠ SCORE VERROUILLÉ — Vérification impossible' : etat !== 'clear' ? 'Vérification du score…' : '● MATCH EN COURS';
+    statut.style.color = etat === 'clear' ? '#4ade80' : '#fbbf24';
+  }
+}
 let reouvrirMatch14;
+function classement157(match, champ, joueur){
+ const snapshot=match[champ]?.trim();
+ return snapshot || ((match.moja_match_id || roleUtilisateur === "spectator") ? "À vérifier" : (joueur?.ranking?.trim() || "Non renseigné"));
+}
 function afficher(match, terrain = 1) {   
    const score = match.score || {};
 const matchTermine =
@@ -399,7 +436,14 @@ const bloc13 = document.getElementById("match-terrain-"+terrain);
 bloc13.dataset.etat = matchTermine ? "finished" : (match.status === "live" || match.status === "in_progress" ? "live" : "other");
 bloc13.dataset.terrain = match.court_name || "";
 bloc13.dataset.creation = match.created_at || "";
-bloc13.dataset.recherche = [match.court_name,match.joueur1?.full_name,match.joueur2?.full_name,match.joueur1?.club_name,match.joueur2?.club_name].join(" ").toLowerCase();
+const equipes = [[match.joueur1, match.partenaire1], [match.joueur2, match.partenaire2]];
+const double = !!(match.partner1_id || match.partner2_id || match.partenaire1 || match.partenaire2);
+bloc13.dataset.recherche = [match.court_name, ...equipes.flat().flatMap(j => [j?.full_name,j?.club_name])].join(" ").toLowerCase();
+bloc13.querySelector("th:first-child").textContent = double ? "Équipe" : "Joueur";
+let type155 = bloc13.querySelector(".type155");
+if (!type155) { type155=document.createElement("p"); type155.className="type155"; bloc13.querySelector("h3").after(type155); }
+type155.textContent = double ? "Double" : "Simple";
+for (const n of [1,2]) document.getElementById(terrain === 1 ? "btn-joueur"+n : "btn-terrain"+terrain+"-joueur"+n).textContent = `🎾 Point ${double ? "Équipe" : "Joueur"} ${n}`;
 let format13 = bloc13.querySelector(".format13"); if(!format13){format13=document.createElement("p");format13.className="format13";bloc13.querySelector("h3").after(format13);}
 const f13=match.scoring_format||{};format13.textContent=f13.tiebreak_only ? "Super tie-break seul" : `${f13.games_per_set ?? 6} jeux/set · TB à ${f13.tiebreak_at ?? f13.games_per_set ?? 6}/${f13.tiebreak_at ?? f13.games_per_set ?? 6}${f13.no_ad ? " · No Ad" : ""}${f13.final_super_tiebreak ? " · STB décisif" : ""}`;
 let boutonReouvrir = bloc13.querySelector('.reouvrir14');
@@ -426,10 +470,10 @@ if (matchTermine) {
   statutTerrain.textContent = "● MATCH EN COURS";
   statutTerrain.style.color = "#4ade80";
 }
-document.getElementById(terrain === 1 ? "btn-joueur1" : "btn-terrain" + terrain + "-joueur1").disabled = matchTermine || !peutSaisirMatch(match.id);
+document.getElementById(terrain === 1 ? "btn-joueur1" : "btn-terrain" + terrain + "-joueur1").disabled = matchTermine || match.status !== "live" || !peutSaisirMatch(match.id) || verrouScore1592(match.id);
 
-document.getElementById(terrain === 1 ? "btn-joueur2" : "btn-terrain" + terrain + "-joueur2").disabled = matchTermine || !peutSaisirMatch(match.id);document.getElementById("btn-annuler" + terrain).disabled =
-matchTermine ||   !peutSaisirMatch(match.id);      const points = score.points || [0, 0];
+document.getElementById(terrain === 1 ? "btn-joueur2" : "btn-terrain" + terrain + "-joueur2").disabled = matchTermine || match.status !== "live" || !peutSaisirMatch(match.id) || verrouScore1592(match.id);document.getElementById("btn-annuler" + terrain).disabled =
+matchTermine || match.status !== "live" || !peutSaisirMatch(match.id) || verrouScore1592(match.id);      afficherVerrou1594(match, terrain); const points = score.points || [0, 0];
 const jeuxTieBreak = score.games || [0, 0];
 const formatMatch = match.scoring_format || {};
 const seuilTieBreak = formatMatch.tiebreak_at ?? formatMatch.games_per_set ?? 6;
@@ -497,12 +541,12 @@ document.getElementById(
 
 document.getElementById(
   terrain === 1 ? "terrain" : "terrain" + terrain
-).textContent = match.court_name || "Terrain " + terrain;const joueurs = [
+).textContent = (el13("select-site").selectedOptions[0]?.textContent || "") + " · " + (match.court_name || "Terrain " + terrain);const joueurs = [
     match.joueur1
-        ? `${match.joueur1.full_name} (${match.joueur1.ranking || "NC"})`
+        ? `${match.joueur1.full_name} (${classement157(match, "player1_ranking", match.joueur1)})`
         : "Joueur 1",
     match.joueur2
-        ? `${match.joueur2.full_name} (${match.joueur2.ranking || "NC"})`
+        ? `${match.joueur2.full_name} (${classement157(match, "player2_ranking", match.joueur2)})`
         : "Joueur 2"
 ];
 const tbody = document.getElementById(terrain === 1 ? "scores" : "scores-terrain-" + terrain);      tbody.replaceChildren();
@@ -516,10 +560,15 @@ if (matchTermine && vainqueur === i + 1) {
           const cellule = document.createElement("td");
           cellule.textContent = val;
            if(j===0){
-             const joueur=[match.joueur1,match.joueur2][i];
-             if(joueur){cellule.textContent=joueur.full_name+" ";const rank=document.createElement("span");rank.className="rank154";rank.textContent="("+(joueur.ranking||"NC")+")";cellule.append(rank);}
-             const club=joueur?.club_name;if(club){const span=document.createElement("span");span.className="club15";span.textContent=club;cellule.append(span);}
-           } else if(j>=1 && j<=3 && String(val).length>3){cellule.classList.add("set-long154");}
+             cellule.replaceChildren();
+             equipes[i].slice(0,double?2:1).forEach((joueur,k)=>{
+               const bloc=document.createElement("div");
+               if(k) bloc.className="partenaire155";
+               bloc.textContent=joueur?.full_name || (k ? "Partenaire non disponible" : "Joueur "+(i+1));
+               if(joueur){const rank=document.createElement("span");rank.className="rank154";rank.textContent=" ("+classement157(match, [["player1_ranking","partner1_ranking"],["player2_ranking","partner2_ranking"]][i][k], joueur)+")";bloc.append(rank);}
+               if(joueur?.club_name){const club=document.createElement("span");club.className="club15";club.textContent=joueur.club_name;bloc.append(club);}
+               cellule.append(bloc);
+             });} else if(j>=1 && j<=3 && String(val).length>3){cellule.classList.add("set-long154");}
           if (j === 5) cellule.className = "points";
           ligne.appendChild(cellule);
         });
@@ -542,6 +591,16 @@ document.getElementById("btn-connexion").addEventListener("click", async () => {
 window.location.reload();
   }
 });
+async function espacePublic159(client){
+ const $=el13, comp=$('public-comp159'), site=$('public-site159'), filter=$('public-filter159'), list=$('public-list159'), msg=$('public-msg159');
+ let rows=[], busy=false, opened=false;
+ function options(el,items,label,auto=false){const old=el.value;el.replaceChildren(new Option(label,''));for(const [id,name] of items)el.add(new Option(name,id));if(items.some(x=>x[0]===old))el.value=old;else if(auto&&items.length===1)el.selectedIndex=1;}
+ function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
+ function render(){list.replaceChildren();const visible=rows.filter(m=>(!site.value||m.venue_name===site.value)&&(filter.value==='all'||m.status===filter.value)).sort((a,b)=>({live:0,scheduled:1,finished:2}[a.status]??3)-({live:0,scheduled:1,finished:2}[b.status]??3));for(const m of visible){const card=node('article',null,'match');const sc=m.score||{}, f=m.scoring_format||{}, hist=sc.set_history||[], games=sc.games||[0,0], pts=sc.points||[0,0], finished=m.status==='finished', live=m.status==='live', threshold=f.tiebreak_at??f.games_per_set??6;const tb=sc.is_tiebreak||sc.is_super_tiebreak||f.tiebreak_only||(games[0]===threshold&&games[1]===threshold);card.append(node('h3',[m.venue_name,m.court_name].filter(Boolean).join(' · ')),node('p',live?'● EN DIRECT':finished?'🏆 TERMINÉ':'À VENIR',live?'format13 public-live':'format13'));if(m.scheduled_date)card.append(node('p',m.scheduled_date.split('-').reverse().join('/')+' '+(m.scheduled_time||'').slice(0,5)));const table=node('table'), head=node('thead'), hr=node('tr');for(const h of ['Joueur / équipe','S1','S2','S3','Jx','Pts'])hr.append(node('th',h));head.append(hr);table.append(head);const body=node('tbody');for(let i=0;i<2;i++){const tr=node('tr');if(finished&&sc.match_winner===i+1)tr.className='vainqueur';const td=node('td');for(const prefix of ['player'+(i+1),'partner'+(i+1)]){if(!m[prefix+'_name'])continue;const div=node('div',m[prefix+'_name'],'public-player');div.append(node('span',' ('+(m[prefix+'_ranking']||'Classement non renseigné')+')','rank154'),node('span',m[prefix+'_club']||'','club15'));td.append(div);}tr.append(td);for(let j=0;j<3;j++){const h=hist[j];let val='–';if(h){val=h.tiebreak&&(h.super_tiebreak||f.tiebreak_only||(f.final_super_tiebreak&&j===2))?h.tiebreak[i]:h.games?.[i]??'–';if(h.tiebreak&&h.games?.[i]===threshold&&!h.super_tiebreak&&!f.tiebreak_only&&!(f.final_super_tiebreak&&j===2))val+=' ('+h.tiebreak[i]+')';}else if(live&&j===hist.length)val=games[i];tr.append(node('td',val));}tr.append(node('td',live?games[i]:'–'));const p=pts[i], other=pts[1-i];tr.append(node('td',live?(tb?p:p>=3&&other>=3?(p>other?'AV':'40'):['0','15','30','40'][Math.min(p,3)]):'–','points'));body.append(tr);}table.append(body);card.append(table);list.append(card);}if(!visible.length)list.append(node('p','Aucun match à afficher.'));}
+ async function refresh(){if(busy||!opened)return;busy=true;try{const a=await client.rpc('tennis_public_competitions_v1');if(a.error)throw a.error;options(comp,(a.data||[]).map(c=>[c.competition_id,c.competition_name]),'Choisir une compétition',true);const id=comp.value;if(!id){rows=[];options(site,[],'Tous les sites');render();msg.textContent='Choisis une compétition publique.';return;}const b=await client.rpc('tennis_public_matches_v1',{p_competition_id:id});if(b.error)throw b.error;if(comp.value!==id)return;rows=b.data||[];options(site,[...new Set(rows.map(m=>m.venue_name).filter(Boolean))].map(n=>[n,n]),'Tous les sites');render();msg.textContent='Actualisé à '+new Date().toLocaleTimeString('fr-FR')+' · toutes les 10 secondes';}catch(e){rows=[];list.replaceChildren();msg.textContent='Actualisation impossible. Nouvelle tentative automatique.';console.error(e);}finally{busy=false;}}
+ $('public-open159').hidden=false;$('public-open159').onclick=()=>{opened=true;$('public159').hidden=false;$('public-open159').hidden=true;refresh();};comp.onchange=()=>{rows=[];list.replaceChildren();site.value='';refresh();};site.onchange=filter.onchange=render;$('public-refresh159').onclick=refresh;setInterval(refresh,10000);$('conteneur-terrains').hidden=true;$('status').textContent='Consultation publique sans compte';$('connexion-etat').textContent='Non connecté';
+}
+
     async function demarrer() {
       if (SUPABASE_KEY === "COLLER_CLE_PUBLIQUE_ICI") {
         status.textContent = "Clé publique à renseigner";
@@ -605,6 +664,7 @@ if (data.role === "spectator") {
   }
 }
 
+if (!session) { await espacePublic159(client); return; }
 if (session) await verifierRole();
 else { roleUtilisateur = "spectator"; document.body.classList.add("mode-spectateur"); }
 initialiser13();
@@ -728,7 +788,7 @@ if (roleUtilisateur === 'admin' && session) {
   $('flic-summary').textContent=`${buttons.length} bouton(s) · ${buttons.filter(b=>b.assignment_id).length} affecté(s) · ${buttons.filter(b=>!b.enabled).length} désactivé(s)`;
   const list=$('flic-list');list.replaceChildren();
   for(const b of buttons){const card=document.createElement('div');card.className='flic-card';const h=document.createElement('h3');h.textContent=b.button_code+' — '+b.label;card.append(h);
-   for(const t of [b.enabled?'Activé':'Désactivé',b.assignment_id?`${b.competition_name||''} · ${b.court_name||''} · Joueur ${b.player_slot} · ${b.match_status||''}`:'Aucune affectation',b.hardware_identifier?'Identifiant : '+b.hardware_identifier:'Identifiant matériel non renseigné']){const p=document.createElement('p');p.textContent=t;card.append(p);}
+   for(const t of [b.enabled?'Activé':'Désactivé',b.assignment_id?`${b.competition_name||''} · ${b.court_name||''} · Joueur / équipe ${b.player_slot} · ${b.match_status||''}`:'Aucune affectation',b.hardware_identifier?'Identifiant : '+b.hardware_identifier:'Identifiant matériel non renseigné']){const p=document.createElement('p');p.textContent=t;card.append(p);}
    const a=document.createElement('div');a.className='flic-actions';card.append(a);
    action(a,'Modifier',()=>openForm('update',b));
    action(a,b.enabled?'Désactiver':'Activer',()=>{if(confirm((b.enabled?'Désactiver ':'Activer ')+b.button_code+' ?'))run(()=>rpc('set_enabled',{p_button_id:b.id,p_enabled:!b.enabled}));});
@@ -740,10 +800,10 @@ if (roleUtilisateur === 'admin' && session) {
  async function refresh(){const data=await rpc('list');if(!Array.isArray(data))throw new Error('Liste des boutons inattendue');buttons=data;render();}
  async function run(fn,mutation=true){if(busy)return;busy=true;$('flic-controls').disabled=true;msg('Chargement…');let done=false;try{await fn();done=true;if(mutation)closeForm();await refresh();msg(mutation?'Opération enregistrée.':'Liste actualisée.');}catch(e){msg((done&&mutation?'Opération enregistrée, actualisation impossible : ':'Erreur : ')+(e.message||e),true);}finally{busy=false;$('flic-controls').disabled=false;}}
  async function openForm(kind,b=null){if(busy)return;closeForm();mode=kind;selected=b;$('flic-form-title').textContent=kind==='assign'?'Affecter '+b.button_code:kind==='update'?'Modifier '+b.button_code:'Ajouter un bouton';const assign=kind==='assign';$('flic-ident').hidden=assign;$('flic-assignment').hidden=!assign;for(const id of ['flic-code','flic-label','flic-hardware'])$(id).disabled=assign;for(const id of ['flic-match','flic-slot'])$(id).disabled=!assign;$('flic-code').required=!assign;$('flic-label').required=!assign;$('flic-code').readOnly=!!(b&&(b.enabled||b.assignment_id));$('flic-hardware').readOnly=$('flic-code').readOnly;$('flic-code').value=b?.button_code||'';$('flic-label').value=b?.label||'';$('flic-hardware').value=b?.hardware_identifier||'';msg('');
- if(assign){busy=true;$('flic-controls').disabled=true;try{const {data,error}=await client.from('matches').select('id,court_name,status,competition_id,competition:competitions(name),site:venues(name),joueur1:players!matches_player1_id_fkey(full_name),joueur2:players!matches_player2_id_fkey(full_name)').in('status',['scheduled','live']).order('court_name');if(error)throw error;matches=data||[];$('flic-match').replaceChildren(new Option('Choisir un match',''));for(const m of matches)$('flic-match').add(new Option([m.site?.name,m.competition?.name,m.court_name,m.joueur1?.full_name+' / '+m.joueur2?.full_name,m.status].filter(Boolean).join(' · '),m.id));slots();}catch(e){closeForm();msg(e.message||String(e),true);return;}finally{busy=false;$('flic-controls').disabled=false;}}
+ if(assign){busy=true;$('flic-controls').disabled=true;try{const {data,error}=await client.from('matches').select('id,court_name,status,partner1_id,partner2_id,competition_id,competition:competitions(name),site:venues(name),joueur1:players!matches_player1_id_fkey(full_name),joueur2:players!matches_player2_id_fkey(full_name)').in('status',['scheduled','live']).order('court_name');if(error)throw error;matches=data||[];$('flic-match').replaceChildren(new Option('Choisir un match',''));for(const m of matches)$('flic-match').add(new Option([m.site?.name,m.competition?.name,m.court_name,m.joueur1?.full_name+' / '+m.joueur2?.full_name,m.status].filter(Boolean).join(' · '),m.id));slots();}catch(e){closeForm();msg(e.message||String(e),true);return;}finally{busy=false;$('flic-controls').disabled=false;}}
  $('flic-form').hidden=false;$('flic-form').scrollIntoView({block:'nearest'});
  }
- function slots(){const m=matches.find(x=>x.id===$('flic-match').value);$('flic-slot').replaceChildren(new Option('Choisir un joueur',''));if(m)for(const n of [1,2]){const occupied=buttons.some(b=>b.match_id===m.id&&b.player_slot===n&&b.assignment_id);const o=new Option('Joueur '+n+' — '+(m['joueur'+n]?.full_name||'')+(occupied?' (déjà affecté)':''),String(n));o.disabled=occupied;$('flic-slot').add(o);}}
+ function slots(){const m=matches.find(x=>x.id===$('flic-match').value);$('flic-slot').replaceChildren(new Option('Choisir un joueur ou une équipe',''));if(m)for(const n of [1,2]){const occupied=buttons.some(b=>b.match_id===m.id&&b.player_slot===n&&b.assignment_id);const o=new Option((m.partner1_id||m.partner2_id?'Équipe ':'Joueur ')+n+' — '+(m['joueur'+n]?.full_name||'')+(occupied?' (déjà affecté)':''),String(n));o.disabled=occupied;$('flic-slot').add(o);}}
  $('flic-match').onchange=slots;$('flic-add').onclick=()=>openForm('create');$('flic-cancel').onclick=closeForm;$('flic-refresh').onclick=()=>{closeForm();run(async()=>{},false);};
  $('flic-form').onsubmit=e=>{e.preventDefault();if(busy)return;if(mode==='assign'){const m=$('flic-match').value,n=Number($('flic-slot').value);if(!m||![1,2].includes(n)){msg('Choisis un match et un joueur.',true);return;}run(()=>rpc('assign',{p_button_id:selected.id,p_match_id:m,p_player_slot:n}));}else if(mode==='create'||mode==='update'){const args={p_button_code:$('flic-code').value.trim().toUpperCase(),p_label:$('flic-label').value.trim(),p_hardware_identifier:$('flic-hardware').value.trim()||null};if(mode==='update')args.p_button_id=selected.id;const kind=mode;run(()=>rpc(kind,args));}};
  const navAdmin=document.querySelector('#nav13 button[data-page="flic"]');if(navAdmin)navAdmin.addEventListener('click',()=>{if(!busy){closeForm();run(async()=>{},false);}});
@@ -838,7 +898,7 @@ modifierClub15=async(o,b)=>{
  }catch(e){msg.textContent="Erreur : "+(e.message||e);}finally{b.disabled=false;}
 };
 el13("recherche-joueurs15").oninput=afficherJoueurs15;
-await chargerJoueurs();
+if(session) await chargerJoueurs();
 
 document.getElementById("btn-creer-match")
   .addEventListener("click", async () => {
@@ -903,68 +963,51 @@ document.getElementById("select-competition")
   });
 
     
+// V15.8 : associations compétition/site fournies par le serveur.
+let associations158 = [], sequenceSites158 = 0, sequenceMatchs158 = 0;
 async function chargerSites() {
-  const { data, error } = await client
-    .from("venues")
-    .select("id, name")
-    .order("name");
-
-  if (error) {
-    alert("Erreur chargement des sites : " + error.message);
-    return;
-  }
-
-  const menu = document.getElementById("select-site");
-
-  menu.innerHTML = '<option value="">Choisir un site</option>';
-
-  data.forEach(site => {
-    const option = document.createElement("option");
-    option.value = site.id;
-    option.textContent = site.name;
-    menu.appendChild(option);
-  });
+  const seq = ++sequenceSites158;
+  const {data,error} = await client.rpc("tennis_list_competition_venues_v1");
+  if(seq !== sequenceSites158) return false;
+  if(error){status.textContent="Erreur chargement multisite : "+error.message;return false;}
+  associations158 = data || [];
+  const menu=el13("select-site"), ancien=menu.value;
+  const sites=new Map(associations158.map(r=>[r.venue_id,r.venue_name]));
+  menu.replaceChildren(new Option("Choisir un site",""));
+  for(const [id,nom] of [...sites].sort((a,b)=>String(a[1]).localeCompare(String(b[1]),"fr"))) menu.add(new Option(nom,id));
+  menu.value=ancien;if(menu.selectedIndex<0)menu.selectedIndex=0;
+  return true;
 }
-
 async function chargerCompetitions(siteId) {
-  const menu = document.getElementById("select-competition");
-
-  menu.innerHTML = '<option value="">Choisir une compétition</option>';
-
-  if (!siteId) return;
-
-  const { data, error } = await client
-    .from("competitions")
-    .select("id,name,is_public")
-    .eq("venue_id", siteId)
-    .order("name");
-
-  if (error) {
-    alert("Erreur chargement des compétitions : " + error.message);
-    return;
-  }
-
-  if (document.getElementById("select-site").value !== siteId) return;
-
-  data.forEach(competition => {
-    const option = document.createElement("option");
-    option.value = competition.id;
-    option.textContent = competition.name;
-    if(session || competition.is_public) menu.appendChild(option);
-  });
+  const menu=el13("select-competition"), ancien=menu.value;
+  menu.replaceChildren(new Option("Choisir une compétition",""));
+  if(!siteId)return;
+  const ids=[...new Set(associations158.filter(r=>r.venue_id===siteId).map(r=>r.competition_id))];
+  if(!ids.length)return;
+  const {data,error}=await client.from("competitions").select("id,name,is_public").in("id",ids).order("name");
+  if(el13("select-site").value!==siteId)return;
+  if(error){status.textContent="Erreur chargement compétitions : "+error.message;return;}
+  for(const c of data||[])if(session||c.is_public)menu.add(new Option(c.name,c.id));
+  menu.value=ancien;if(menu.selectedIndex<0)menu.selectedIndex=0;
 }
-
-document.getElementById("select-site").addEventListener("change", (event) => {
-  matchsActifs = [];
-  el13("info13").textContent="Choisis une compétition.";
-  document.getElementById("conteneur-terrains").style.display = "none";
-  chargerCompetitions(event.target.value);
+function viderMatchs158(){
+  ++sequenceMatchs158;matchsActifs=[];etatConflit1594.clear();
+  el13("conteneur-terrains").style.display="none";
+  filtrer13();
+}
+el13("select-site").addEventListener("change",async event=>{
+  const site=event.target.value;viderMatchs158();
+  el13("select-competition").value="";
+  if(page13==="future")chargerFuture156();
+  await chargerCompetitions(site);
+  if(el13("select-site").value===site)el13("info13").textContent="Choisis une compétition.";
 });
 let matchsActifs = [];
 
 function creerTerrain(numero) {
   const modele = document.getElementById("match-terrain-2");
   const nouveau = modele.cloneNode(true);
+  nouveau.querySelectorAll(".conflicts1593").forEach(e=>e.remove());
 
   nouveau.id = "match-terrain-" + numero;
 
@@ -992,12 +1035,15 @@ nouveau.querySelector("#btn-annuler" + numero)
 
 async function chargerMatchs(competitionId)
  {
-  if (!competitionId) return;
+  const siteId=el13("select-site").value;
+  const seq=++sequenceMatchs158;
+  if (!competitionId || !siteId) return;
 
   const { data, error } = await client
     .from("matches")
     .select("id, court_name, status, created_at")
 .eq("competition_id", competitionId)
+.eq("venue_id", siteId)
 .order("court_name")
 .order("created_at", { ascending: false })
 .order("id");
@@ -1062,6 +1108,8 @@ reouvrirMatch14 = async function(matchId, terrain, bouton) {
 };
 document.getElementById("select-competition")
   .addEventListener("change", (event) => {
+    viderMatchs158();
+    if(page13==="future"){chargerFuture156();return;}
     if (!event.target.value) {
       matchsActifs = [];
       document.getElementById("conteneur-terrains").style.display = "none";
@@ -1070,14 +1118,94 @@ document.getElementById("select-competition")
     chargerMatchs(event.target.value);
   });
 
+
+let futureRows156=[], futureSeq156=0, futureBusy156=false;
+const futureMsg156=el13('future-msg156');
+function renderFuture156(){
+ const list=el13('future-list156');list.replaceChildren();
+ const date=el13('future-date156').value,court=el13('future-court156').value,q=el13('future-search156').value.trim().toLowerCase();
+ const rows=futureRows156.filter(m=>(!date||m.scheduled_date===date)&&(!court||m.court_name===court)&&(!q||[m.joueur1,m.joueur2,m.partenaire1,m.partenaire2].some(j=>j&&[j.full_name,j.club_name].join(' ').toLowerCase().includes(q))));
+ el13('info13').textContent=rows.length+' match(s) programmé(s) affiché(s)';
+ for(const m of rows){const card=document.createElement('article');card.className='future-card156';const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;card.append(e);return e;};
+ add('h3',[m.scheduled_date?m.scheduled_date.split('-').reverse().join('/'):'Date non renseignée',m.scheduled_time?.slice(0,5),el13("select-site").selectedOptions[0]?.textContent,m.court_name].filter(Boolean).join(' · '));
+ const team=(a,b,ra,rb)=>[[a,ra],[b,rb]].filter(([j])=>j).map(([j,r])=>j.full_name+' ('+classement157(m,r,j)+')'+(j.club_name?' — '+j.club_name:'')).join(' / ')||'Joueur non disponible';
+ const a=team(m.joueur1,m.partenaire1,"player1_ranking","partner1_ranking"),b=team(m.joueur2,m.partenaire2,"player2_ranking","partner2_ranking");add('p',a);add('p','contre');add('p',b);add('p',m.partner1_id||m.partner2_id?'Double · Programmé':'Simple · Programmé');
+ if(roleUtilisateur==='admin'&&session){const btn=add('button','Démarrer le match');btn.type='button';btn.disabled=futureBusy156;btn.onclick=async()=>{if(futureBusy156||page13!=='future'||!futureRows156.includes(m))return;if(!confirm('Démarrer réellement ce match sur '+m.court_name+' ?\n'+a+' — '+b))return;futureBusy156=true;renderFuture156();let message;try{const {data,error}=await client.rpc('tennis_start_match_v1',{p_match_id:m.id});if(error)throw error;if(data!==m.id)throw Error('Réponse serveur inattendue');message='Démarrage confirmé par le serveur.';}catch(e){message='Démarrage non confirmé : '+(e.message||e);}finally{futureBusy156=false;await chargerFuture156();futureMsg156.textContent=message;}};}
+ list.append(card);}
+}
+chargerFuture156=async()=>{const seq=++futureSeq156,comp=el13('select-competition').value,site=el13('select-site').value;futureRows156=[];el13('future-list156').replaceChildren();futureMsg156.textContent='';if(!comp||!site){el13('info13').textContent='Choisis un site et une compétition.';return;}futureMsg156.textContent='Chargement…';try{const {data,error}=await client.from('matches').select((session ? 'id,moja_match_id,' : 'id,') + 'player1_ranking,player2_ranking,partner1_ranking,partner2_ranking,scheduled_date,scheduled_time,court_name,partner1_id,partner2_id,joueur1:players!matches_player1_id_fkey(full_name,ranking,club_name),joueur2:players!matches_player2_id_fkey(full_name,ranking,club_name),partenaire1:players!partner1_id(full_name,ranking,club_name),partenaire2:players!partner2_id(full_name,ranking,club_name)').eq('competition_id',comp).eq('venue_id',site).eq('status','scheduled').order('scheduled_date').order('scheduled_time').order('id');if(seq!==futureSeq156||page13!=='future')return;if(error)throw error;futureRows156=data||[];const menu=el13('future-court156'),old=menu.value;menu.replaceChildren(new Option('Tous les courts',''),...[...new Set(futureRows156.map(m=>m.court_name).filter(Boolean))].map(c=>new Option(c,c)));menu.value=old;if(menu.selectedIndex<0)menu.selectedIndex=0;futureMsg156.textContent=futureRows156.length?'':'Aucun match programmé pour cette compétition.';renderFuture156();}catch(e){if(seq===futureSeq156){futureMsg156.textContent='Chargement impossible : '+(e.message||e);el13('info13').textContent='';}}};
+chargerScores156=()=>{const id=el13('select-competition').value;if(id)chargerMatchs(id);};
+for(const id of ['future-date156','future-court156','future-search156'])el13(id).addEventListener('input',renderFuture156);
+el13('future-refresh156').onclick=chargerFuture156;
+
 await chargerSites();
+
+
+const conflictBusy1593 = new Set(), conflictRead1593 = new Map();
+function conflictScore1593(s,f={}) {
+  if (!s || !Array.isArray(s.points)) return 'Non disponible';
+  const p=s.points,g=s.games||[0,0], t=f.tiebreak_at??f.games_per_set??6;
+  const tb=s.is_tiebreak||s.is_super_tiebreak||f.tiebreak_only||(g[0]===t&&g[1]===t);
+  const pts=p.map((v,i)=>tb?String(v):v>=3&&p[1-i]>=3?(v>p[1-i]?'AV':'40'):['0','15','30','40'][Math.min(v,3)]);
+  return `Sets ${(s.sets||[0,0]).join('–')} · Jeux ${g.join('–')} · Points ${pts.join('–')}`;
+}
+async function conflicts1593(match,terrain) {
+  const id=match.id, bloc=document.getElementById('match-terrain-'+terrain);
+  if(!bloc || matchsActifs[terrain-1]?.id!==id) return;
+  let panel=bloc.querySelector('.conflicts1593');
+  if(panel && panel.dataset.match!==id){panel.remove();panel=null;}
+  if(!session || match.status!=='live' || !peutSaisirMatch(id)){panel?.remove();return;}
+  if(conflictBusy1593.has(id))return;
+  const token=Symbol();conflictRead1593.set(id,token);
+  const valid=()=>conflictRead1593.get(id)===token && matchsActifs[terrain-1]?.id===id && bloc.isConnected && !conflictBusy1593.has(id);
+  try {
+    const {data,error}=await client.rpc('tennis_get_pending_conflicts_v1',{p_match_id:id});
+    if(!valid())return;
+    if(error)throw error;
+    if(!Array.isArray(data))throw new Error('Réponse conflits inattendue');
+    panel=bloc.querySelector('.conflicts1593');
+    etatConflit1594.set(id,data.length ? 'pending' : 'clear'); afficherVerrou1594(match,terrain);
+    if(!data.length){panel?.remove();return;}
+    if(!panel){panel=document.createElement('section');panel.className='conflicts1593';bloc.append(panel);}
+    panel.dataset.match=id;panel.replaceChildren();
+    const add=(parent,tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;parent.append(e);return e;};
+    for(const c of data){
+      const item=add(panel,'div','');item.className='conflict-item1593';
+      add(item,'h3','⚠ Conflit de score détecté');
+      const n=Number(c.accepted_player), names=n===1?[match.joueur1,match.partenaire1]:[match.joueur2,match.partenaire2];
+      add(item,'p','Point enregistré : '+(n===1||n===2?names.filter(Boolean).map(x=>x.full_name).join(' / ')||'Joueur / équipe '+n:'Non identifié'));
+      add(item,'p','Avant : '+conflictScore1593(c.score_before,match.scoring_format));
+      add(item,'p','Après : '+conflictScore1593(c.score_after,match.scoring_format));
+      if(c.point_undone)add(item,'p','Ce point a déjà été annulé.');
+      const msg=add(item,'p','');msg.setAttribute('role','status');
+      for(const [label,rpc] of [['Confirmer le point','tennis_confirm_conflict_v1'],['Corriger le point','tennis_correct_conflict_v1']]){
+        const b=add(item,'button',label);b.type='button';b.disabled=!!c.point_undone;
+        b.onclick=async()=>{
+          if(conflictBusy1593.has(id)||occupationScore1594(id)||matchsActifs[terrain-1]?.id!==id)return;
+          if(!confirm(label+' ?'))return;
+          conflictBusy1593.add(id);saisies1592.add(id);bloquerScore1592(terrain);
+          panel.querySelectorAll('button').forEach(x=>x.disabled=true);msg.textContent='Traitement…';
+          try{
+            const {data,error}=await client.rpc(rpc,{p_conflict_id:c.conflict_id});if(error)throw error;
+            if(!data||typeof data!=='object')throw new Error('Réponse serveur inattendue');
+            alert('Réponse du serveur reçue. Actualisation du score et des conflits.');
+          }catch(e){alert('Résolution non confirmée : '+(e.message||e));}
+          finally{conflictBusy1593.delete(id);saisies1592.delete(id);const i=matchsActifs.findIndex(m=>m.id===id);if(i>=0)await actualiserTerrain(i+1,id);}
+        };
+      }
+    }
+  }catch(e){if(!valid())return;etatConflit1594.set(id,'error');afficherVerrou1594(match,terrain);panel=bloc.querySelector('.conflicts1593');if(!panel){panel=document.createElement('section');panel.className='conflicts1593';bloc.append(panel);}panel.dataset.match=id;panel.textContent='Vérification des conflits impossible : '+(e.message||e);}
+  finally{if(conflictRead1593.get(id)===token)conflictRead1593.delete(id);}
+}
+let pollingConflicts1593=false;
+setInterval(async()=>{if(pollingConflicts1593||page13!=='live')return;pollingConflicts1593=true;try{for(const [i,m] of [...matchsActifs].entries()){if(m.status==='live'&&peutSaisirMatch(m.id))await actualiserTerrain(i+1,m.id);}}catch(e){console.error(e);}finally{pollingConflicts1593=false;}},10000);
 
 async function actualiserTerrain(terrain, matchId) {
   if (!matchId) return;
 
   const { data, error } = await client
     .from("matches")
-    .select("id, court_name, status, created_at, score, scoring_format, joueur1:players!matches_player1_id_fkey(full_name,ranking,club_name), joueur2:players!matches_player2_id_fkey(full_name,ranking,club_name)")
+    .select((session ? "id,moja_match_id," : "id,") + "player1_ranking,player2_ranking,partner1_ranking,partner2_ranking, court_name, status, created_at, score, scoring_format, joueur1:players!matches_player1_id_fkey(full_name,ranking,club_name), joueur2:players!matches_player2_id_fkey(full_name,ranking,club_name), partner1_id, partner2_id, partenaire1:players!partner1_id(full_name,ranking,club_name), partenaire2:players!partner2_id(full_name,ranking,club_name)")
     .eq("id", matchId)
     .single();
 
@@ -1088,7 +1216,9 @@ async function actualiserTerrain(terrain, matchId) {
 
 if (matchsActifs[terrain - 1]?.id !== matchId) return;
 
+matchsActifs[terrain-1].status=data.status;
 afficher(data, terrain);  status.textContent = "Score chargé";
+await conflicts1593(data,terrain);
 }
 
 async function actualiser() {
@@ -1140,12 +1270,14 @@ async function annulerPoint(terrain) {
     return;
   }
 
+  if (verrouScore1592(matchId)) return;
   if (!confirm("Annuler le dernier point de ce match ?")) {
     return;
   }
 
-  const bouton = document.getElementById("btn-annuler" + terrain);
-  bouton.disabled = true;
+  saisies1592.add(matchId);
+  pause1592.set(matchId, performance.now());
+  bloquerScore1592(terrain);
 
   try {
     const { data, error } = await client.rpc(
@@ -1161,7 +1293,7 @@ async function annulerPoint(terrain) {
     }
 
   } finally {
-    await actualiserTerrain(terrain, matchId);
+    await libererScore1592(matchId);
   }
 }
 
@@ -1172,7 +1304,19 @@ document.getElementById("btn-annuler1").addEventListener("click", () => {
 document.getElementById("btn-annuler2").addEventListener("click", () => {
   annulerPoint(2);
 });
-  const saisies13 = new Set();
+  function bloquerScore1592(terrain) {
+    for (const id of [terrain === 1 ? "btn-joueur1" : "btn-terrain"+terrain+"-joueur1", terrain === 1 ? "btn-joueur2" : "btn-terrain"+terrain+"-joueur2", "btn-annuler"+terrain]) {
+      const b = document.getElementById(id); if (b) b.disabled = true;
+    }
+  }
+  async function libererScore1592(matchId) {
+    saisies1592.delete(matchId);
+    const attente = Math.max(0, (pause1592.get(matchId) || 0) - performance.now());
+    await new Promise(resolve => setTimeout(resolve, attente));
+    pause1592.delete(matchId);
+    const index = matchsActifs.findIndex(m => m.id === matchId);
+    if (index >= 0) await actualiserTerrain(index + 1, matchId);
+  }
   async function ajouterPoint(joueur, terrain = 1) {
 
   const matchId = matchsActifs[terrain - 1]?.id;
@@ -1184,8 +1328,10 @@ document.getElementById("btn-annuler2").addEventListener("click", () => {
     return;
   }
 
-  if(saisies13.has(matchId)) return;
-  saisies13.add(matchId);
+  if(verrouScore1592(matchId)) return;
+  saisies1592.add(matchId);
+  pause1592.set(matchId, performance.now() + 2000);
+  bloquerScore1592(terrain);
   try {
   const { data, error } = await client.rpc(
     "tennis_add_point_live",
@@ -1201,7 +1347,7 @@ document.getElementById("btn-annuler2").addEventListener("click", () => {
   }
 
   await actualiserTerrain(terrain, matchId);
-  } finally { saisies13.delete(matchId); }
+  } finally { await libererScore1592(matchId); }
 }
   document.getElementById("btn-joueur1").addEventListener("click", () => {
     ajouterPoint(1);
@@ -1227,10 +1373,12 @@ if (!session) {
   setInterval(async()=>{if(busy)return; busy=true; try {
     const siteId=site.value, compId=comp.value;
     if(!siteId)return;
+    if(!await chargerSites())return;
+    if(site.value!==siteId){viderMatchs158();comp.replaceChildren(new Option("Choisir une compétition",""));if(page13==="future")chargerFuture156();return;}
     await chargerCompetitions(siteId);
     if(site.value!==siteId)return;
-    if([...comp.options].some(o=>o.value===compId)){comp.value=compId;if(compId)await chargerMatchs(compId);}
-    else {matchsActifs=[]; el13("conteneur-terrains").style.display="none"; filtrer13();}
+    if([...comp.options].some(o=>o.value===compId)){comp.value=compId;if(compId){if(page13==="future")await chargerFuture156();else await chargerMatchs(compId);}}
+    else {viderMatchs158();if(page13==="future")chargerFuture156();}
   } catch(e){console.error(e);} finally{busy=false;}}, 10000);
 }
 
