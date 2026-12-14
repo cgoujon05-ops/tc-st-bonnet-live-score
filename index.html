@@ -176,6 +176,7 @@ td:first-child {
 #public159 .public-player .rank154 {display:inline;white-space:nowrap}
 
 .conflicts1593 {margin-top:14px;padding:12px;border:2px solid #f59e0b;border-radius:12px;background:#422b12;color:#fff4db;overflow-wrap:anywhere;} .conflict-item1593 h3 {color:#fbbf24;} .conflict-item1593 button {display:block;width:100%;margin:8px 0;padding:12px;background:#166534;color:white;border-radius:8px;} .conflict-item1593 button:last-child {background:#9f1239;} .conflict-item1593 button:disabled {opacity:.5;}
+#accueil1511{max-width:560px;margin:30px auto;display:grid;gap:16px} #accueil1511 a,#retour1511{display:block;text-decoration:none;color:white;background:#243550;border:1px solid #52647e;border-radius:14px;padding:18px} #accueil1511 a:first-of-type{background:#176d48;border-color:#65dfb3} #accueil1511 small{display:block;margin-top:8px} #retour1511{max-width:220px;margin:12px auto;padding:10px} body:not(.gestion1511) #email-connexion,body:not(.gestion1511) #motdepasse-connexion,body:not(.gestion1511) #btn-connexion,body:not(.gestion1511) #connexion-etat{display:none!important}
 </style>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon-192.png">
@@ -184,7 +185,8 @@ td:first-child {
 </head>
 <body>
   <h1>🎾 TC ST BONNET</h1>
-  <h2>LIVE SCORE — V15.10 MULTISITE</h2>
+  <h2>LIVE SCORE — V15.11 MULTISITE</h2>
+<section id="accueil1511" hidden><img src="./icon-192.png" width="110" height="110" alt="Logo TC ST BONNET" style="margin:auto;border-radius:18px"><a href="?mode=spectateur">👁 Voir les scores en direct<small>Accès libre sans compte</small></a><a href="?mode=gestion">🔐 Espace de gestion<small>Administrateurs, entraîneurs et joueurs autorisés</small></a></section><a id="retour1511" href="./" hidden>← Accueil</a>
 <input id="email-connexion" type="email" placeholder="Adresse e-mail">
 <input id="motdepasse-connexion" type="password" placeholder="Mot de passe">
  <button id="btn-connexion" type="button">
@@ -606,6 +608,15 @@ async function espacePublic159(client){
 }
 
     async function demarrer() {
+      const mode1511 = new URLSearchParams(location.search).get('mode');
+      if (mode1511 !== 'gestion' && mode1511 !== 'spectateur') {
+        el13('accueil1511').hidden=false;
+        el13('conteneur-terrains').hidden=true;
+        status.textContent='Choisis ton espace';
+        return;
+      }
+      el13('retour1511').hidden=false;
+      if(mode1511==='gestion') document.body.classList.add('gestion1511');
       if (SUPABASE_KEY === "COLLER_CLE_PUBLIQUE_ICI") {
         status.textContent = "Clé publique à renseigner";
         return;
@@ -619,6 +630,12 @@ async function espacePublic159(client){
       const client = window.supabase.createClient(
         SUPABASE_URL, SUPABASE_KEY
       );
+if(mode1511==='spectateur') {
+  const publicClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'tc-public-1511'}});
+  await espacePublic159(publicClient);
+  el13('public-open159').click();
+  return;
+}
 const { data: { session } } = await client.auth.getSession();
 document.getElementById("btn-deconnexion").style.display =
   session ? "inline-block" : "none";
@@ -668,7 +685,7 @@ if (data.role === "spectator") {
   }
 }
 
-if (!session) { await espacePublic159(client); return; }
+if (!session) { el13("conteneur-terrains").hidden=true; status.textContent="Connecte-toi pour accéder à la gestion"; return; }
 if (session) await verifierRole();
 else { roleUtilisateur = "spectator"; document.body.classList.add("mode-spectateur"); }
 initialiser13();
