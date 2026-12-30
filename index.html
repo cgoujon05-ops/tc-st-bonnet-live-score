@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TC ST BONNET LIVE SCORE — V16.00 OFFICIELLE</title>
+  <title>TC ST BONNET LIVE SCORE — V16.01 OFFICIELLE</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="TC ST BONNET — Suivez les scores en direct !">
   <meta property="og:description" content="Matchs en direct, programmes et résultats. Gratuit, sans inscription ni téléchargement.">
@@ -917,6 +917,16 @@ body.managed-super1553:not(.focus1522) #recherche13{flex:1 1 210px;min-width:0;m
  #super1531 .day-filters1534>*{flex:1 1 135px}
  body.managed-super1553:not(.focus1522) #terrain-choice-wrap1553{flex:1 1 100%}
 }
+/* V16.01.3 — l'arbitre vocal manuel reste disponible dans Options.
+   Le même noeud DOM est conservé dans les autres vues autorisées. */
+#super-voice-slot160013{flex:1 1 100%;width:100%;min-width:0}
+#super-voice-slot160013:empty{display:none}
+#super-voice-slot160013 #voice1513{max-width:none!important;margin:0!important;padding:10px 12px!important;background:#102e27!important;border:1px solid #527a65;border-radius:9px;text-align:center;overflow-wrap:anywhere}
+#super-voice-slot160013 #voice-panel1521>summary{color:#e5efdf;min-height:32px;line-height:1.55}
+#super-voice-slot160013 #voice1513 label{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:0;padding:0;max-width:100%}
+#super-voice-slot160013 #voice1513 select{min-width:0;max-width:100%;min-height:40px}
+#super-voice-slot160013 #voice1513 button{min-height:40px;white-space:normal}
+#super-voice-slot160013 #voice1513 input[type=range]{max-width:100%}
 /* V15.54 — calendrier par journée, actions contextuelles. */
 #future156{max-width:1300px;margin:10px auto}
 #future156 .future-toolbar1554{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#102e27;border:1px solid #416b59;border-radius:12px;padding:10px}
@@ -1130,6 +1140,29 @@ body.finished1555 .finished-tools1555 .reouvrir14{min-height:44px!important;widt
 #flic15 #flic-form h3{margin:0 0 14px}
 @media(max-width:600px){.admin1558-head{align-items:flex-start}.admin1558-head p{font-size:13px}.admin1558-card,#flic15{padding:12px}.admin1558-action{grid-template-columns:1fr}.admin1558-action button{width:100%}.admin1558-diffusion{align-items:stretch;flex-direction:column}.admin1558-diffusion button{width:100%}#flic-list .flic-card summary{padding:12px;gap:6px 8px}#flic-list .flic-card summary strong{font-size:15px}}
 
+/* V16.01.2 — réglage de la voix avant le tirage au sort. */
+#voice-prep160012{width:min(510px,calc(100% - 24px))}
+#voice-prep160012 .voice-prep-head160012{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#voice-prep160012 .voice-prep-head160012 h2{margin:0}
+#voice-prep160012 .voice-prep-grid160012{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#voice-prep160012 .voice-prep-grid160012 .voice-prep-full160012{grid-column:1/-1}
+#voice-prep160012 input[type=checkbox]{width:21px;height:21px;accent-color:#80c8a9;flex:none;margin:0}
+#voice-prep160012 .voice-prep-check160012{display:flex;align-items:center;gap:9px}
+#voice-prep160012 select{box-sizing:border-box;min-height:44px;background:#eef5e5;color:#142e26;border:1px solid #86a58e;border-radius:8px;font-size:16px}
+#voice-prep160012 button{min-height:44px}
+#voice-prep160012 #vp-save160012{background:#deeed0;color:#17382a;font-weight:700}
+#voice-prep160012 #vp-status160012{min-height:1.5em;color:#b5edcb;overflow-wrap:anywhere}
+#voice-prep160012 #vp-status160012[data-error="true"]{color:#ffd2b2}
+#voice-prep160012 #vp-profile160012{font-size:13px;color:#c3dace}
+#voice-prep160012 #vp-scope160012{color:#c3dace;font-size:13px}
+#voice-prep160012 #vp-match160012{overflow-wrap:anywhere}
+button.voice-prep-button160012{background:#245b46;color:#edf6e9;border:1px solid #82a58b;border-radius:8px;font-weight:650;min-height:38px;padding:8px 10px}
+button.voice-prep-button160012:disabled{opacity:.55}
+.super-next1531 > button.voice-prep-button160012{width:100%;margin:2px 0}
+#future156 .future-actions1554{flex-wrap:wrap}
+#future156 .future-actions1554 button.voice-prep-button160012{flex:1 1 100%;min-height:40px}
+@media(max-width:400px){#voice-prep160012{padding:14px}#voice-prep160012 .voice-prep-grid160012{grid-template-columns:minmax(0,1fr)}}
+ 
 /* V15.74 - commande contextuelle, même charte que le tableau de bord. */
 button.incident-match1574{min-height:36px;border:1px solid #e8ba70;border-radius:8px;color:#ffe4ad;background:#382d22;font-weight:650;padding:7px 10px;cursor:pointer}
 button.incident-match1574:disabled{opacity:.55;cursor:default}
@@ -1430,6 +1463,26 @@ body.tmc-flow-mode1594 #retour1511{display:none!important}
 
 #moja-tournament1601{width:min(980px,96vw);max-height:92dvh;overflow:auto;background:#102e27;color:#edf6eb;border:1px solid #6c9685;border-radius:13px;padding:18px}
 #moja-tournament1601::backdrop{background:#071420ce}
+#moja-local-dialog16001{box-sizing:border-box;max-height:92dvh;overflow:auto;background:#102e27;color:#edf6eb;border:1px solid #6c9685;border-radius:13px;padding:18px;text-align:left}
+#moja-local-dialog16001::backdrop{background:#071420ce}
+#moja-local-dialog16001 h2{margin:0;font-size:clamp(20px,4vw,25px)}
+#moja-local-dialog16001 h3{margin:16px 0 6px}
+#moja-local-dialog16001 label{display:block;color:#edf6eb;font-weight:650;font-size:14px}
+#moja-local-dialog16001 input,#moja-local-dialog16001 select{box-sizing:border-box;display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #719b89;border-radius:7px;background:#e2efd9;color:#15382f;font-size:16px}
+#moja-local-dialog16001 button,#moja-content1601 .moja-preview-row1601 button{border:1px solid #719b89;border-radius:7px;padding:12px 15px;background:#235443;color:white;font-weight:650;cursor:pointer}
+#moja-local-dialog16001 #moja-local-confirm16001,#moja-content1601 .moja-preview-row1601 button{background:#e2efd9;color:#14382e}
+#moja-local-dialog16001 button:disabled{opacity:.5;cursor:default}
+#moja-content1601 .moja-controls1602 button[aria-pressed=true]{background:#e2efd9;color:#14382e}
+#moja-content1601 .moja-controls1602{margin:4px 0}
+#moja-local-message16001:empty{display:none}
+#moja-local-comparison160011 p{margin:5px 0;text-align:left}
+#moja-local-keep160011{width:100%;margin-top:9px}
+#moja-content1601 .moja-match-difference160011{color:#f1dca4;font-weight:650}
+#moja-content1601 .moja-match-sync160011{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#moja-content1601 .moja-match-sync160011 button{flex:1}
+#moja-local-dialog16001 input:disabled{opacity:.85;color:#15382f;background:#d1dfcc}
+
+
 #moja-tournament1601 h2{margin:0;font-size:clamp(20px,3vw,26px)}
 #moja-tournament1601 label{display:block;color:#b8d5c7;font-size:14px}
 #moja-tournament1601 input,#moja-tournament1601 select{display:block;width:100%;margin-top:5px;max-width:100%;min-width:0;padding:10px;border-radius:7px;background:#e2efd9;color:#15382f}
@@ -1529,7 +1582,7 @@ body.tmc-flow-mode1594 #retour1511{display:none!important}
 @media(max-height:500px){.moja-qualified-tv1608{justify-content:flex-start}}
 </style></head>
 <body>
-  <header id="entete1520"><img id="logo1520" src="./icon-192.png" width="48" height="48" alt="" hidden><div><h1>🎾 TC ST BONNET</h1><h2>LIVE SCORE — V16.00 · VERSION OFFICIELLE</h2></div></header>
+  <header id="entete1520"><img id="logo1520" src="./icon-192.png" width="48" height="48" alt="" hidden><div><h1>🎾 TC ST BONNET</h1><h2>LIVE SCORE — V16.01 · VERSION OFFICIELLE</h2></div></header>
 <section id="accueil1511" hidden><img src="./icon-192.png" width="110" height="110" alt="Logo TC ST BONNET" style="margin:auto;border-radius:18px"><a href="?mode=spectateur">👁 Voir les scores en direct<small>Accès libre sans compte</small></a><a href="?mode=spectateur&amp;moja=1">🏆 Tournois MOJA<small>Programmes, tableaux, résultats et TV</small></a><a href="?mode=gestion">🔐 Espace de gestion<small>Administrateurs, entraîneurs et joueurs autorisés</small></a></section><div id="authbar1520"><a id="retour1511" href="?" hidden>← Accueil</a>
 <input id="email-connexion" type="email" placeholder="Adresse e-mail">
 <input id="motdepasse-connexion" type="password" placeholder="Mot de passe">
@@ -1838,7 +1891,7 @@ style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:
     <button id="program-abandon1533" type="button" hidden>Abandonner la tentative</button>
     <button id="program-view1533" type="button" hidden>Voir les matchs programmés</button>
   </div>
-</div><section id="voice1513" hidden style="max-width:650px;margin:20px auto;background:#243550;padding:18px;border-radius:14px"><details id="voice-panel1521" open><summary>🔊 Arbitre vocal <span id="voice-summary1521">— Désactivé</span></summary><p>Un seul téléphone par terrain. Garder cette page ouverte.</p><label>Match <select id="v-match"></select></label><p><label>Premier serveur du match <select id="v-server"><option value="">Choisir</option><option value="0">Joueur / équipe 1</option><option value="1">Joueur / équipe 2</option></select></label></p><p id="v-mixed-row" hidden><label><input id="v-mixed" type="checkbox"> Double mixte (No Ad)</label></p><details id="voice-settings1520"><summary>Réglages de la voix</summary><p><label>Voix <select id="v-voice"><option value="">Français automatique</option></select></label></p><p><label>Volume <input id="v-volume" type="range" min="0" max="1" step="0.1" value="0.8"></label> <label>Débit <input id="v-rate" type="range" min="0.6" max="1.3" step="0.1" value="0.9"></label></p><p><label>Délai avant annonce <select id="v-delay"><option value="0">Immédiat</option><option value="250">250 ms</option><option value="500">500 ms</option><option value="750" selected>750 ms</option><option value="1000">1 seconde</option><option value="1500">1,5 seconde</option></select></label></p><p><label>Annonces de repos <select id="v-rest-mode"><option value="resume">Reprise uniquement</option><option value="both">Reprise + Jouez</option><option value="silent">Chronomètre seul</option></select></label></p></details><div id="v-rest" hidden style="padding:12px;background:#101c32;border-radius:10px"><strong id="v-rest-label"></strong><div id="v-rest-clock" style="font-size:48px;color:#fbbf24;font-variant-numeric:tabular-nums"></div><button id="v-rest-stop" type="button">Arrêter le chronomètre</button></div><button id="v-test" type="button">Tester la voix</button> <button id="v-start" type="button">Activer</button> <button id="v-repeat" type="button">🔊 Répéter le score</button> <button id="v-stop" type="button">Désactiver</button><p id="v-msg" role="status">Désactivé</p><p><label><input id="v-remote-enable1524" type="checkbox"> Ce téléphone reçoit les répétitions à distance (test)</label></p><p id="v-remote1524" role="status" aria-live="polite">Réception à distance désactivée</p><p id="v-judge-feedback1526" hidden role="status" style="font-size:13px;color:#b7d4ee"></p></details></section><section id="judge1525" hidden><div class="judge-head1525"><strong>🔔 Appels juge-arbitre <span id="judge-count1525"></span></strong><button id="judge-sound1525" type="button" aria-pressed="false">Activer l’alerte sonore</button></div><p id="judge-message1525" role="status">Connexion…</p><div id="judge-list1525" aria-live="polite"></div><details><summary>Historique récent</summary><div id="judge-history1525"></div></details></section><section id="super1531" hidden aria-label="Supervision de la compétition">
+</div><div id="voice-anchor160013" hidden></div><section id="voice1513" hidden style="max-width:650px;margin:20px auto;background:#243550;padding:18px;border-radius:14px"><details id="voice-panel1521"><summary>🔊 Arbitre vocal (secours) <span id="voice-summary1521">— Désactivé</span></summary><p>Un seul téléphone par terrain. Garder cette page ouverte.</p><label>Match <select id="v-match"></select></label><p><label>Premier serveur du match <select id="v-server"><option value="">Choisir</option><option value="0">Joueur / équipe 1</option><option value="1">Joueur / équipe 2</option></select></label></p><p id="v-mixed-row" hidden><label><input id="v-mixed" type="checkbox"> Double mixte (No Ad)</label></p><details id="voice-settings1520"><summary>Réglages de la voix</summary><p><label>Voix <select id="v-voice"><option value="">Français automatique</option></select></label></p><p><label>Volume <input id="v-volume" type="range" min="0" max="1" step="0.1" value="0.8"></label> <label>Débit <input id="v-rate" type="range" min="0.6" max="1.3" step="0.1" value="0.9"></label></p><p><label>Délai avant annonce <select id="v-delay"><option value="0">Immédiat</option><option value="250">250 ms</option><option value="500">500 ms</option><option value="750" selected>750 ms</option><option value="1000">1 seconde</option><option value="1500">1,5 seconde</option></select></label></p><p><label>Annonces de repos <select id="v-rest-mode"><option value="resume">Reprise uniquement</option><option value="both">Reprise + Jouez</option><option value="silent">Chronomètre seul</option></select></label></p></details><div id="v-rest" hidden style="padding:12px;background:#101c32;border-radius:10px"><strong id="v-rest-label"></strong><div id="v-rest-clock" style="font-size:48px;color:#fbbf24;font-variant-numeric:tabular-nums"></div><button id="v-rest-stop" type="button">Arrêter le chronomètre</button></div><button id="v-test" type="button">Tester la voix</button> <button id="v-start" type="button">Activer</button> <button id="v-repeat" type="button">🔊 Répéter le score</button> <button id="v-stop" type="button">Désactiver</button><p id="v-msg" role="status">Désactivé</p><p><label><input id="v-remote-enable1524" type="checkbox"> Ce téléphone reçoit les répétitions à distance (test)</label></p><p id="v-remote1524" role="status" aria-live="polite">Réception à distance désactivée</p><p id="v-judge-feedback1526" hidden role="status" style="font-size:13px;color:#b7d4ee"></p></details></section><section id="judge1525" hidden><div class="judge-head1525"><strong>🔔 Appels juge-arbitre <span id="judge-count1525"></span></strong><button id="judge-sound1525" type="button" aria-pressed="false">Activer l’alerte sonore</button></div><p id="judge-message1525" role="status">Connexion…</p><div id="judge-list1525" aria-live="polite"></div><details><summary>Historique récent</summary><div id="judge-history1525"></div></details></section><section id="super1531" hidden aria-label="Supervision de la compétition">
  <div class="super-toolbar1553">
   <label for="day-view1553">Vue <select id="day-view1553" aria-label="Vue de supervision">
    <option value="live">En direct</option><option value="court">Par terrain</option><option value="time">Par horaire</option><option value="finished">Résultats de la journée</option>
@@ -1852,6 +1905,7 @@ style="display:none; background:#b91c1c; color:white; padding:10px 20px; border:
     <button id="day-refresh1534" type="button">↻ Actualiser la journée</button><button id="day-today1534" type="button">Aujourd’hui</button><button id="day-print1538" type="button" disabled>Imprimer / PDF</button><label class="day-check1534"><input id="day-idle1534" type="checkbox"> Terrains sans rencontre</label>
    </div>
    <div class="super-display-options1553"><button id="super-detail1553" type="button">Vue détaillée</button><button id="super-full1553" type="button">Plein écran</button></div>
+   <div id="super-voice-slot160013"></div>
   </div></details>
  </div>
  <div class="day-tabs1534 day-focus-tabs1553" role="group" aria-label="Angle de supervision">
@@ -2064,6 +2118,25 @@ style="padding:14px; font-size:16px; border-radius:12px; background:#92400e; col
   </footer>
  </section>
 </dialog>
+<dialog id="moja-local-dialog16001" aria-labelledby="moja-local-title16001" style="width:min(94vw,540px)">
+ <div class="draw-head1539"><h2 id="moja-local-title16001">Programmer le match</h2><button id="moja-local-close16001" type="button">Fermer</button></div>
+ <h3 id="moja-local-players16001"></h3>
+ <p id="moja-local-event16001"></p>
+ <div id="moja-local-comparison160011" class="draw-card1539" hidden>
+  <p id="moja-local-source160011"></p><p id="moja-local-current160011"></p>
+ </div>
+ <div id="moja-local-fields160011" class="draw-card1539" style="display:grid;gap:12px">
+  <label>Date<input id="moja-local-day16001" type="date" required></label>
+  <label>Heure<input id="moja-local-time16001" type="time" required></label>
+  <label>Terrain<input id="moja-local-court16001" type="text" list="moja-local-courts16001" placeholder="Choisir le terrain" maxlength="120" required></label>
+  <datalist id="moja-local-courts16001"></datalist>
+  <label id="moja-local-format-label160011">Format de jeu<select id="moja-local-format16001"><option value="">Choisir le format</option><option value="fft-1">FFT 1 — 6 jeux, TB à 6/6</option><option value="fft-2">FFT 2 — 6 jeux + STB</option><option value="fft-3">FFT 3 — 4 jeux + STB — No Ad</option><option value="fft-4">FFT 4 — 6 jeux + STB — No Ad</option><option value="fft-5">FFT 5 — 3 jeux, TB à 2/2 — No Ad</option><option value="fft-6">FFT 6 — 4 jeux, TB à 3/3 — No Ad</option><option value="fft-7">FFT 7 — 5 jeux, TB à 4/4 — No Ad</option></select></label>
+  <small id="moja-local-format-note160011">Le format est mémorisé pour cette épreuve pendant la session.</small>
+  <button id="moja-local-confirm16001" type="button">Programmer</button>
+ </div>
+ <button id="moja-local-keep160011" type="button" hidden>Conserver le créneau actuel</button>
+ <p id="moja-local-message16001" role="status" aria-live="polite"></p>
+</dialog>
 <dialog id="moja-spectator1610" aria-labelledby="moja-spectator-heading1610">
  <div class="draw-head1539"><h2 id="moja-spectator-heading1610">Aperçu spectateur</h2><button id="moja-spectator-close1610" type="button">Fermer</button></div>
  <p id="moja-spectator-status1610" role="status" aria-live="polite"></p>
@@ -2090,6 +2163,22 @@ style="padding:14px; font-size:16px; border-radius:12px; background:#92400e; col
  <p id="moja-msg1536" role="status" aria-live="polite"></p>
  <div id="moja-results1536"></div>
  <button id="moja-import1536" type="button" hidden>Importer les rencontres prêtes</button><button id="moja-future1604" type="button" hidden>Voir les matchs à venir dans Arbitrage</button>
+</dialog>
+<dialog id="voice-prep160012" class="incident-dialog1574" aria-labelledby="vp-title160012">
+ <div class="voice-prep-head160012"><h2 id="vp-title160012">Préparer la voix</h2><button id="vp-close160012" type="button" class="voice-prep-button160012">Fermer</button></div>
+ <p id="vp-court160012" class="incident-context1574"></p>
+ <p id="vp-match160012"></p>
+ <label class="voice-prep-check160012"><input id="vp-enabled160012" type="checkbox" checked> Activer automatiquement la voix du terrain</label>
+ <div class="voice-prep-grid160012">
+  <label class="voice-prep-full160012">Préférence de voix<select id="vp-gender160012"><option value="male">Voix masculine</option><option value="female">Voix féminine</option></select></label>
+  <label class="voice-prep-full160012">Voix installée<select id="vp-voice160012"><option value="">Automatique</option></select></label>
+  <label>Tonalité<select id="vp-pitch160012"><option value="auto">Automatique</option><option value="0.70">Très grave</option><option value="0.85">Grave</option><option value="1.00">Normale</option><option value="1.15">Claire</option><option value="1.30">Aiguë</option><option value="1.45">Très aiguë</option></select></label>
+  <label>Débit<select id="vp-rate160012"><option value="0.8">Lent</option><option value="0.9">Normal</option><option value="1.0">Soutenu</option><option value="1.1">Rapide</option></select></label>
+ </div>
+ <p id="vp-profile160012" aria-live="polite"></p>
+ <div class="incident-actions1574"><button id="vp-test160012" type="button">🔊 Écouter la voix</button><button id="vp-save160012" type="button">Enregistrer</button></div>
+ <p id="vp-status160012" role="status" aria-live="polite"></p>
+ <p id="vp-scope160012">Réglages propres à ce terrain et à cet appareil. Utilisez l’appareil relié à l’enceinte Bluetooth. Le test ne lance ni le match ni l’échauffement.</p>
 </dialog>
 <section id="board1527" aria-labelledby="b-court1527" hidden>
  <header class="board-head">
@@ -2667,9 +2756,14 @@ const vocal1513 = (()=>{
   return {voice,recognized,missing,fallback,pitch,gender,explicit:!!explicit};
  }
  function profileVoice1529(profile){return profileChoice1530(profile).voice;}
+ function applyCourtVoice160012(u,profile){
+  const choice=profileChoice1530(profile);
+  if(choice.voice){u.voice=choice.voice;u.lang=choice.voice.lang;}
+  u.pitch=choice.pitch;u.rate=profile.rate;
+ }
  function voiceSettings1529(u){
   u.lang='fr-FR';u.volume=Number($('v-volume').value);u.rate=Number($('v-rate').value);
-  if(panelVoice1529){const choice=profileChoice1530(panelVoice1529);if(choice.voice){u.voice=choice.voice;u.lang=choice.voice.lang;}u.pitch=choice.pitch;u.rate=panelVoice1529.rate;}
+  if(panelVoice1529){applyCourtVoice160012(u,panelVoice1529);}
   else{const v=synth.getVoices().find(v=>v.voiceURI===$('v-voice').value);if(v)u.voice=v;}
  }
  const msg=t=>$('v-msg').textContent=t;
@@ -2876,6 +2970,30 @@ const vocal1513 = (()=>{
  }
  $('v-remote-enable1524').onchange=()=>{if($('v-remote-enable1524').checked&&active)beginRemote1524(cache.get(active));else endRemote1524();};
  setInterval(receiveRemote1524,2000);
+ // V16.01.2 : un essai isolé, sans score, session d'arbitrage ni commande réseau.
+ let preparationSpeech160012=null;
+ function preparationBlocked160012(){
+  if(!synth||!window.SpeechSynthesisUtterance)return 'Synthèse vocale indisponible sur cet appareil.';
+  if(document.hidden)return 'Revenez sur cette page pour écouter la voix.';
+  if(active)return 'Un arbitre vocal est déjà actif dans cette page. Utilisez un autre appareil ou attendez la fin du match.';
+  if(preparationSpeech160012||synth.paused||!voiceIdle1526())return 'Une annonce est en cours. Attendez avant de tester.';
+  return '';
+ }
+ function previewPreparation160012(profile,court,onStatus){
+  const blocked=preparationBlocked160012();if(blocked){onStatus(blocked,true);return false;}
+  const token={timer:null};preparationSpeech160012=token;
+  const finish=(message,error=false)=>{if(preparationSpeech160012!==token)return;clearTimeout(token.timer);preparationSpeech160012=null;onStatus(message,error);};
+  try{
+   const u=new SpeechSynthesisUtterance('Test de la voix. '+String(court||'')+'.');
+   u.lang='fr-FR';u.volume=Number($('v-volume').value);applyCourtVoice160012(u,profile);
+   u.onstart=()=>{if(preparationSpeech160012===token)onStatus('Test sonore en cours…',false);};
+   u.onend=()=>finish('Test terminé. Vérifiez que le son était audible sur l’enceinte.');
+   u.onerror=e=>finish('Test audio interrompu ou indisponible'+(e?.error?' : '+e.error:'')+'.',true);
+   token.timer=setTimeout(()=>finish('Test non confirmé. Vérifiez la sortie audio et réessayez.',true),15000);
+   onStatus('Test sonore en cours…',false);
+   synth.speak(u);return true;
+  }catch(e){finish('Test audio indisponible.',true);return false;}
+ }
  function cancelVoice(){abortRemote1524();clearTimeout(timer);timer=null;queue=[];restSpeechPending=false;synth?.cancel();}
  function say(t, delayed=false, isRest=false, guard=null){abortRemote1524();if(isRest)restSpeechPending=true;queue.push({t,isRest,guard,at:Date.now()+(delayed?Number($('v-delay').value):0)});pump();}
  function pump(){if(timer!==null||!queue.length)return;timer=setTimeout(()=>{
@@ -2999,6 +3117,7 @@ const vocal1513 = (()=>{
   stop();$('v-match').value=id;if($('v-match').value!==id)return false;
   panelVoice1529=profile?{...profile}:null;
   $('v-server').value=[1,2].includes(Number(m.first_server))?String(Number(m.first_server)-1):String(server);mixedControl();$('v-start').onclick(gesture1568);return active===id;},
+ preparationBlocked160012,previewPreparation160012,
  panelAvailable1529(){return !!(synth&&window.SpeechSynthesisUtterance);},
  panelVoices1529(){return frenchVoices1529().map(v=>({id:v.voiceURI,label:v.name+' · '+v.lang+({male:' · Homme (nom)',female:' · Femme (nom)',unknown:''}[voiceGender1530(v)])}));},
  panelVoiceName1529(profile){
@@ -3348,6 +3467,7 @@ function defaultCourtVoice1529(court){
  const courtNumber=n?Number(n[1]):NaN;const slot=Number.isSafeInteger(courtNumber)?Math.max(0,courtNumber-1)%2:hashed%2;
  return {enabled:true,voiceURI:'',pitch:null,rate:0.9,gender:slot===0?'male':'female'};
 }
+function courtVoiceKey160012(site,court){return 'tc-live-court-voice-v1:'+JSON.stringify([site,court]);}
 function loadCourtVoice1529(key,court){
  const base=defaultCourtVoice1529(court);let saved=courtVoiceMemory1529.get(key);
  if(!saved)try{saved=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
@@ -3356,7 +3476,7 @@ function loadCourtVoice1529(key,court){
 }
 function saveCourtVoice1529(key,pref){
  const saved={enabled:!!pref.enabled,voiceURI:pref.voiceURI,pitch:pref.pitch,gender:pref.gender,rate:pref.rate};courtVoiceMemory1529.set(key,saved);
- try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+ try{localStorage.setItem(key,JSON.stringify(saved));return true;}catch(e){return false;}
 }
 // V15.68 — chronomètre lisible et pause fondée sur le dernier point serveur.
 function courtScoreKey1568(s){return JSON.stringify([s?.points,s?.games,s?.sets,s?.set_history,s?.status,s?.match_winner]);}
@@ -3549,7 +3669,7 @@ const panneau1527=(()=>{
  }
  function open(r){
   if(!validSlot(r)||!stage(r).live||page13!=='live')return;
-  vocal1513.stop();selected={ctx:r.ctx,court:r.m.court_name,id:r.m.id,voiceKey:'tc-live-court-voice-v1:'+JSON.stringify([$('select-site').value,r.m.court_name])};renderKey='';
+  vocal1513.stop();selected={ctx:r.ctx,court:r.m.court_name,id:r.m.id,voiceKey:courtVoiceKey160012($('select-site').value,r.m.court_name)};renderKey='';
   resetClock1568();pronunciationKey1568='';voicePref=loadCourtVoice1529(selected.voiceKey,selected.court);autoPending=voicePref.enabled;audioProblem='';voiceListKey='';
   $('b-court1527').textContent=selected.court;$('b-server1527').value='';$('b-voice-settings1529').open=false;syncVoiceProfile();
   previousScroll=window.scrollY||0;previousFocus=document.activeElement;
@@ -3637,6 +3757,17 @@ document.addEventListener('fullscreenchange',()=>{if(nativeFocus1522&&!document.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focus1522)leaveFocus1522();});
 // Le nombre de matchs est mis à jour par la liste existante, y compris en plein écran.
 new MutationObserver(updateFocusContext1522).observe(el13('info13'),{childList:true,characterData:true,subtree:true});
+// V16.01.3 — déplacer les commandes existantes sans les reconstruire.
+ // Un changement de vue ou l'ouverture/fermeture d'Options n'arrête pas la voix.
+function placeVoiceOptions160013(managed,resetVoice=false){
+ const voice=el13('voice1513'),slot=el13('super-voice-slot160013'),anchor=el13('voice-anchor160013'),panel=el13('voice-panel1521');
+ if(managed){
+  if(voice.parentElement!==slot){slot.append(voice);panel.open=false;}
+ }else if(anchor.nextElementSibling!==voice){
+  anchor.after(voice);panel.open=false;
+ }
+ if(resetVoice)panel.open=false;
+}
 function applyLayout1521(resetVoice=false){
  const live=page13==='live',supervision=live&&prefs1520.layout==='supervision';
  el13('layout1521').hidden=!live;el13('focus-enter1522').hidden=!supervision;if(!supervision&&focus1522)leaveFocus1522();
@@ -3647,7 +3778,7 @@ function applyLayout1521(resetVoice=false){
  if(live)el13('titre13').textContent=managed?'Supervision des terrains':'Scores en direct';
  el13('layout-detail1521').setAttribute('aria-pressed',String(!supervision));
  el13('layout-super1521').setAttribute('aria-pressed',String(supervision));
- if(resetVoice&&live)el13('voice-panel1521').open=!supervision;
+ placeVoiceOptions160013(managed,resetVoice);
  syncSuper1531();
 }
 function changeLayout1521(kind){if(page13!=='live'||prefs1520.layout===kind)return;prefs1520.layout=kind;savePrefs1520();applyLayout1521(true);}
@@ -4932,6 +5063,11 @@ function makeSupervision1531(env){
   section.append(node('small',statusText(m)),node('strong',titleMatch(m)));
   if(next.length>1)section.append(node('small','+'+(next.length-1)+' autre(s) match(s) programmé(s)'));
   if(admin()&&!occupied){
+   if(env.prepareVoice&&m.court_name){
+    const voiceValid=()=>stableContext(key)&&scheduledValid(m.id,court);
+    const voice=action('🔊 Préparer la voix',()=>{if(voiceValid())env.prepareVoice(m,voiceValid);},!voiceValid());
+    voice.className='voice-prep-button160012';section.append(voice);
+   }
    const test=(m.competition_id===env.testComp||env.pilot?.(m))&&!m.partner1_id&&!m.partner2_id;
    let select=null;
    if(test){
@@ -5177,6 +5313,10 @@ function makeFuture1554(env){
     const expanded=openId===m.id&&openSig===signature(m),disabled=blocked()||!current(m);
     if(env.admin()){
      const tools=node('div','','future-actions1554');
+     if(env.prepareVoice&&m.court_name){
+      const voiceValid=()=>!blocked()&&env.admin()&&rows.some(x=>same(x,m)&&current(x));
+      tools.append(action('🔊 Préparer la voix',()=>{if(voiceValid())env.prepareVoice(m,voiceValid);},!voiceValid(),'voice-prep-button160012'));
+     }
      const start=action(expanded?'Fermer le démarrage':'Démarrer',()=>{if(!current(m)||blocked()||!env.admin()||env.startAllowed?.(m)===false)return;if(expanded)resetOpen();else{openId=m.id;openSig=signature(m);server='';autoPair1569=true,autoWarmup1570=true;}focusRequest={id:m.id,expanded:!expanded};render();},disabled||env.startAllowed?.(m)===false,expanded?'future-secondary1554':'future-primary1554');
      start.setAttribute('aria-expanded',String(expanded));tools.append(start);if(focusRequest?.id===m.id&&!focusRequest.expanded)focusTarget=start;
      const canEdit=eligible(m);
@@ -8837,10 +8977,76 @@ document.getElementById("btn-terrain2-joueur2").addEventListener("click", () => 
 });
 
 const superContext1531=()=>{const site=el13('select-site').value,comp=el13('select-competition').value;return site&&comp?JSON.stringify([site,comp]):'';};
+// V16.01.2 : les mêmes préférences locales sont relues à l'ouverture du tableau virtuel.
+// Enregistrer ne déclenche aucune RPC et ne requiert pas le premier serveur.
+function makeVoicePreparation160012(env){
+ const $=env.el,dialog=$('voice-prep160012'),field=s=>$('vp-'+s+'160012');
+ let target=null,version=0,listKey='';
+ const fields=['enabled','gender','voice','pitch','rate'];
+ const valid=()=>!!target&&dialog.open&&env.context()===target.context&&env.allowed(target.match)&&target.valid();
+ function status(text,error=false){field('status').textContent=text;field('status').dataset.error=String(error);}
+ function profile(){
+  const pitch=Number(field('pitch').value),rate=Number(field('rate').value);
+  return {enabled:field('enabled').checked,gender:field('gender').value==='female'?'female':'male',voiceURI:field('voice').value,pitch:courtPitch1529.includes(pitch)?pitch:null,rate:courtRate1530.includes(rate)?rate:0.9};
+ }
+ function updateVoices(selected=field('voice').value){
+  const list=env.audio.panelVoices1529(),gender=field('gender').value,k=JSON.stringify([list,gender,selected]);
+  if(k!==listKey){
+   listKey=k;const e=field('voice');
+   e.replaceChildren(env.option(gender==='female'?'Automatique — femme':'Automatique — homme',''));
+   for(const v of list)e.add(env.option(v.label,v.id));
+   if(selected&&!list.some(v=>v.id===selected))e.add(env.option('Voix mémorisée (indisponible)',selected));
+   e.value=selected;
+  }
+ }
+ function close(){target=null;version++;listKey='';if(dialog.open)dialog.close();}
+ function sync(){
+  if(!dialog.open)return;
+  // The dialog stays open during background list refreshes. If the context
+  // or match changes, no stale configuration can be saved or spoken.
+  if(!target||env.context()!==target.context||!env.allowed(target.match)){close();return;}
+  const ok=valid(),blocked=env.audio.preparationBlocked160012();
+  updateVoices();
+  field('test').disabled=!ok||!!blocked;
+  field('save').disabled=!ok;
+  field('test').title=blocked||'Écouter un court message de test';
+  const label=env.audio.panelVoiceName1529(profile())+(blocked?' '+blocked:'');
+  if(field('profile').textContent!==label)field('profile').textContent=label;
+ }
+ function open(m,stillValid=()=>true){
+  if(dialog.open||!env.allowed(m)||!stillValid()||m?.status!=='scheduled'||!m?.court_name||!m?.venue_id)return;
+  target={match:m,key:courtVoiceKey160012(m.venue_id,m.court_name),context:env.context(),valid:stillValid};
+  version++;listKey='';const p=loadCourtVoice1529(target.key,m.court_name);
+  field('court').textContent=m.court_name;field('match').textContent=[1,2].map(n=>[m['joueur'+n]?.full_name,m['partenaire'+n]?.full_name].filter(Boolean).join(' / ')||'Joueur '+n).join(' — ');
+  field('enabled').checked=p.enabled;field('gender').value=p.gender;field('pitch').value=p.pitch==null?'auto':p.pitch.toFixed(2);field('rate').value=p.rate.toFixed(1);
+  updateVoices(p.voiceURI);status('');dialog.showModal();sync();
+ }
+ function changed(){if(!target)return;updateVoices();status('Réglages non enregistrés.');sync();}
+ for(const f of fields)field(f).onchange=changed;
+ field('gender').onchange=()=>{field('voice').value='';changed();};
+ field('test').onclick=()=>{
+  if(!valid())return;const v=version;
+  env.audio.previewPreparation160012(profile(),target.match.court_name,(message,error)=>{if(target&&version===v&&dialog.open){status(message,error);sync();}});
+  sync();
+ };
+ field('save').onclick=()=>{
+  if(!valid())return;
+  const persisted=saveCourtVoice1529(target.key,profile());
+  status(persisted?'Réglages enregistrés pour '+target.match.court_name+'.':'Réglages appliqués pour cette session seulement : stockage local indisponible.',!persisted);
+ };
+ field('close').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+ env.setInterval(sync,500);
+ return {open,sync};
+}
+const voicePreparation160012=makeVoicePreparation160012({
+ el:el13,option:(t,v)=>new Option(t,v),audio:vocal1513,setInterval:(fn,delay)=>window.setInterval(fn,delay),
+ context:()=>JSON.stringify([el13('select-site').value,el13('select-competition').value,page13,session?.user?.id||'']),
+ allowed:m=>!!session&&roleUtilisateur==='admin'&&['live','future'].includes(page13)&&m?.venue_id===el13('select-site').value&&m?.competition_id===el13('select-competition').value
+});
 const supervisor1531=makeSupervision1531({
  el:el13,create:tag=>document.createElement(tag),option:(t,v)=>new Option(t,v),now:()=>Date.now(),online:()=>navigator.onLine,
  context:superContext1531,visible:()=>!!session&&['admin','coach'].includes(roleUtilisateur)&&page13==='live'&&prefs1520.layout==='supervision',
- admin:()=>roleUtilisateur==='admin'&&!!session,testComp:testComp1517,pilot:pilotStart1581,multisite:activeMatch1581,club:clubMatch1566,real:realMatch1567,startAllowed:startAllowed1567,autoFlicEligible:eligibleFlic15691,warmupEligible:eligibleWarmup1570,autoFlic:assignFlic15691,
+ admin:()=>roleUtilisateur==='admin'&&!!session,prepareVoice:(m,valid)=>voicePreparation160012.open(m,valid),testComp:testComp1517,pilot:pilotStart1581,multisite:activeMatch1581,club:clubMatch1566,real:realMatch1567,startAllowed:startAllowed1567,autoFlicEligible:eligibleFlic15691,warmupEligible:eligibleWarmup1570,autoFlic:assignFlic15691,
  matches:()=>scoresContext1520===el13('select-site').value+'|'+el13('select-competition').value?matchsActifs:[],
  card:i=>el13('match-terrain-'+i),details:id=>superDetails1531.get(id),
  courtFilter:(court,rows)=>{const q=el13('recherche13').value.trim().toLowerCase();return (!terrainSelection1523||terrainSelection1523===court)&&(!q||[court,...rows.flatMap(m=>[m.joueur1?.full_name,m.joueur2?.full_name,m.partenaire1?.full_name,m.partenaire2?.full_name])].join(' ').toLowerCase().includes(q));},
@@ -8907,12 +9113,12 @@ el13('super-program1533').onclick=()=>programmer1533.openSchedule(day1534.view()
 const futureFields1554='id,venue_id,competition_id,status,moja_match_id,started_at,finished_at,player1_id,player2_id,player1_ranking,player2_ranking,partner1_ranking,partner2_ranking,scheduled_date,scheduled_time,scoring_format,court_name,partner1_id,partner2_id,joueur1:players!matches_player1_id_fkey(full_name,ranking,club_name),joueur2:players!matches_player2_id_fkey(full_name,ranking,club_name),partenaire1:players!partner1_id(full_name,ranking,club_name),partenaire2:players!partner2_id(full_name,ranking,club_name)';
 const future1554=makeFuture1554({
  el:el13,create:tag=>document.createElement(tag),option:(t,v)=>new Option(t,v),visible:()=>page13==='future',online:()=>navigator.onLine,context:superContext1531,
- admin:()=>!!session&&roleUtilisateur==='admin',editAllowed:futureEditor1554,testComp:testComp1517,pilot:pilotStart1581,startAllowed:startAllowed1567,autoFlicEligible:eligibleFlic15691,warmupEligible:eligibleWarmup1570,autoFlic:assignFlic15691,ranking:classement157,confirm:t=>confirm(t),
+ admin:()=>!!session&&roleUtilisateur==='admin',prepareVoice:(m,valid)=>voicePreparation160012.open(m,valid),editAllowed:futureEditor1554,testComp:testComp1517,pilot:pilotStart1581,startAllowed:startAllowed1567,autoFlicEligible:eligibleFlic15691,warmupEligible:eligibleWarmup1570,autoFlic:assignFlic15691,ranking:classement157,confirm:t=>confirm(t),
  editorBusy:()=>day1534.editorBusy(),manage:(m,playersOnly=false)=>day1534.openFuture(m,playersOnly),
  read:async k=>{const [site,comp]=JSON.parse(k);const {data,error}=await client.from('matches').select(futureFields1554).eq('competition_id',comp).eq('venue_id',site).eq('status','scheduled').order('scheduled_date').order('scheduled_time').order('id');if(error)throw error;return data;},
  lookup:async id=>{const {data,error}=await client.from('matches').select(futureFields1554).eq('id',id).maybeSingle();if(error)throw error;return data;},
  start:async(m,test,server,warm)=>{if(!startAllowed1567(m)||((activeMatch1581(m)||newScope1567(m))&&!m.partner1_id&&!m.partner2_id&&(!test||![1,2].includes(server))))throw Error('Activation ou premier serveur à vérifier.');if(!session||roleUtilisateur!=='admin'||page13!=='future'||m.venue_id!==el13('select-site').value||m.competition_id!==el13('select-competition').value)throw Error('Contexte non autorisé.');const {data,error}=await client.rpc(warm?'tennis_start_warmup_v1570':test?(activeMatch1581(m)?'tennis_start_match_multisite_v1581':realMatch1567(m)?'tennis_start_match_real_v1567':clubMatch1566(m)?'tennis_start_match_club_v1566':pilotMatch1560(m)?'tennis_start_match_pilot_v1560':'tennis_start_match_test_v2'):'tennis_start_match_v1',warm?{p_match_id:m.id,p_venue_id:m.venue_id,p_competition_id:m.competition_id,p_first_server:server}:test?{p_match_id:m.id,p_first_server:server}:{p_match_id:m.id});if(error)throw error;return data;},
- goLive:(message,auto,warm)=>{ouvrir13('live');day1534.setView('live');el13('v-msg').textContent=(auto||warm?message+' ':'Match démarré. ')+'Sélectionne le match puis Activer sur le téléphone du terrain pour annoncer le début.';if(auto||warm)alert(message);}
+ goLive:(message,auto,warm)=>{ouvrir13('live');day1534.setView('live');el13('v-msg').textContent=(auto||warm?message+' ':'Match démarré. ')+'Ouvre Tableau virtuel sur l’appareil sonore du terrain pour reprendre la voix préparée, si elle est activée.';if(auto||warm)alert(message);}
 });
 chargerFuture156=()=>future1554.refresh();
 if(roleUtilisateur==='admin'){
@@ -10458,7 +10664,7 @@ async function espaceMojaPublic1612(client){
   el:el13,create:t=>document.createElement(t),option:(t,v)=>new Option(t,v),now:()=>Date.now(),online:()=>navigator.onLine,uuid:uuid1567,score:scorePanel1527,
   requested:uuid1567(comp)&&uuid1567(site)?{comp,site}:null,autoTV:params.get('vue')==='tv',
   catalog:()=>rpc('tennis_moja_public_catalog_v1612',{}),
-  feed:(c,rev)=>rpc('tennis_moja_public_feed_v1613',{p_competition:c.competition_id,p_venue:c.venue_id,p_revision:rev}),
+  feed:(c,rev)=>rpc('tennis_moja_public_feed_v16001',{p_competition:c.competition_id,p_venue:c.venue_id,p_revision:rev}),
   fullscreen:on=>{try{if(on&&!document.fullscreenElement)Promise.resolve(document.documentElement.requestFullscreen?.()).catch(()=>{});else if(!on&&document.fullscreenElement)Promise.resolve(document.exitFullscreen?.()).catch(()=>{});}catch(e){}},
   tvVisible:on=>document.body.classList.toggle('ctv-open1548',on)
  });
@@ -10467,12 +10673,133 @@ async function espaceMojaPublic1612(client){
  window.addEventListener('resize',()=>ui.resize());window.addEventListener('offline',()=>void ui.tick());document.addEventListener('visibilitychange',()=>{if(!document.hidden)void ui.tick();});
 }
 
+function mojaLocalCandidate16001(r){
+ const a=r.players?.[0],b=r.players?.[2];
+ const ok=p=>p&&p.name?.trim()&&/^\d{1,14}$/.test(p.license)&&p.rank?.trim();
+ return !!(r.simple&&r.known&&!r.completed&&!r.score&&!r.result&&/^simple\b/.test(norm1539(r.event))&&ok(a)&&ok(b)&&mojaLic1602(a.license)&&mojaLic1602(b.license)&&mojaLic1602(a.license)!==mojaLic1602(b.license)&&!r.players[1]?.name&&!r.players[1]?.license&&!r.players[3]?.name&&!r.players[3]?.license);
+}
+function mojaLocalCategory16001(r,linked,localLines){
+ if(r.completed||r.score||r.result||linked.get(r.line)?.status==='finished')return 'finished';
+ if(r.scheduled||localLines.has(r.line)||linked.has(r.line))return 'scheduled';
+ if(mojaLocalCandidate16001(r))return 'todo';
+ return 'waiting';
+}
 function makeMoja1601(env){
  const $=env.el,root=$('moja-tournament1601'),inputIds=['moja-players1601','moja-matches1601','moja-pools1601','moja-tables1601'];
  let snap=null,context='',sessionKey='',busy=false,seq=0,mode='program',date='',which='',revision=null,linked=new Map(),linkState='',polling=false,signature='',lastScoreAt=0,tv=null;
  const node=(t,txt='',cls='')=>{const n=env.create(t);n.textContent=txt;if(cls)n.className=cls;return n;};
  const status=t=>{$('moja-status1601').textContent=t;};
  const previewRoot=$('moja-spectator1610');
+ const reconcileEnabled=typeof env.localReconcile==='function',localEnabled=reconcileEnabled||typeof env.localProgram==='function',localRoot=localEnabled?$('moja-local-dialog16001'):null;
+ let programFilter='todo',localLines=new Set(),localOrphans=0,localDraft=null,reconciliation=new Map(),diagnosticsOK=false;
+ const formats=new Map(),courtMappings=new Map(),localFields=['moja-local-day16001','moja-local-time16001','moja-local-court16001','moja-local-format16001','moja-local-confirm16001','moja-local-close16001','moja-local-keep160011'];
+ const localStatus=t=>{$('moja-local-message16001').textContent=t;};
+ const parisToday=()=>{const parts=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(x=>parts.find(p=>p.type===x).value).join('-');};
+ const localFormatKey=r=>JSON.stringify([context,norm1539(r.event),norm1539(r.cut)]);
+ const slotText=s=>s?[s.day?.split('-').reverse().join('/'),s.time,s.court].filter(Boolean).join(' · '):'Sans créneau';
+ const courtMapKey=c=>JSON.stringify([context,norm1539(c||'')]);
+ function parseReconciliation(data){
+  if(!Array.isArray(data))throw Error('État des programmations indisponible.');
+  const next=new Map(),states=new Set(['new','same','change','link','local','protected','blocked']);
+  const slot=s=>s===null||s&&typeof s==='object'&&typeof s.day==='string'&&typeof s.time==='string'&&typeof s.court==='string';
+  for(const x of data){
+   if(!x||!Number.isInteger(x.line)||next.has(x.line)||!states.has(x.state)||typeof x.token!=='string'||!/^[a-f0-9]{32}$/.test(x.token)
+    ||typeof x.editable!=='boolean'||typeof x.mapped!=='boolean'||!slot(x.source_slot)||!slot(x.actual_slot))throw Error('État des programmations invalide.');
+   next.set(x.line,x);
+  }
+  return next;
+ }
+ function category(r){
+  if(!reconcileEnabled||!diagnosticsOK)return mojaLocalCategory16001(r,linked,localLines);
+  if(r.completed||r.score||r.result)return 'finished';
+  const d=reconciliation.get(r.line);
+  if(!d)return !r.known||!r.simple?'waiting':mojaLocalCategory16001(r,linked,localLines);
+  if(['new','change','link'].includes(d.state)||d.state==='protected'&&!d.mapped&&d.actual_slot)return 'todo';
+  if(d.state==='blocked')return 'waiting';
+  if(d.match_status==='finished'||linked.get(r.line)?.status==='finished')return 'finished';
+  return 'scheduled';
+ }
+ function closeLocal(){localDraft=null;if(localRoot?.open)localRoot.close();}
+ function localLock(){
+  if(!localEnabled)return;
+  for(const id of localFields)$(id).disabled=busy;
+  if(reconcileEnabled&&localDraft?.fixed){$('moja-local-day16001').disabled=true;$('moja-local-time16001').disabled=true;}
+ }
+ async function openLocal(r){
+  if(!localEnabled||!valid()||busy||localRoot.open||!snap?.savedRevision||!env.online()||!env.canLocalProgram()||!mojaLocalCandidate16001(r))return;
+  const rec=reconcileEnabled?reconciliation.get(r.line):null;
+  if(reconcileEnabled?(!diagnosticsOK||!rec||rec.state==='blocked'||rec.state==='same'):linked.has(r.line)||localLines.has(r.line))return;
+  const today=parisToday(),src=rec?.source_slot,actual=rec?.actual_slot;
+  const action=!reconcileEnabled||rec.state==='new'?'schedule':(['change','local'].includes(rec.state)&&rec.editable&&src?.day>=today?'move':null);
+  const fixed=!!(reconcileEnabled&&src?.day>=today);
+  const draft={owner:context,sid:sessionKey,source:snap,row:r,revision:snap.savedRevision,rec,action,fixed};localDraft=draft;
+  $('moja-local-title16001').textContent=action==='schedule'?(src?'Préparer le match MOJA':'Programmer le match'):'Vérifier la programmation';
+  $('moja-local-players16001').textContent=r.players[0].name+' — '+r.players[2].name;
+  $('moja-local-event16001').textContent=[r.event,r.cut,r.round].filter(Boolean).join(' · ');
+  const preferred=src||(!reconcileEnabled||rec?.state==='new'?{day:r.date,time:r.time,court:r.court}:null);
+  $('moja-local-day16001').min=today;$('moja-local-day16001').value=preferred?.day>=today?preferred.day:today;
+  $('moja-local-time16001').value=preferred?.time||'';
+  $('moja-local-court16001').value='';
+  $('moja-local-format16001').value=formats.get(localFormatKey(r))||'';
+  if(reconcileEnabled){
+   $('moja-local-comparison160011').hidden=!src&&!actual;
+   $('moja-local-source160011').textContent='MOJA : '+slotText(src);
+   $('moja-local-current160011').textContent='Live Score : '+(actual?slotText(actual):'Aucun match programmé');
+   $('moja-local-fields160011').hidden=!action;
+   $('moja-local-format-label160011').hidden=action!=='schedule';
+   $('moja-local-format-note160011').hidden=action!=='schedule';
+   $('moja-local-confirm16001').textContent=action==='move'?'Utiliser le créneau MOJA':src?'Préparer pour l’arbitrage':'Programmer';
+   $('moja-local-keep160011').hidden=!actual||rec.state==='new';
+   $('moja-local-keep160011').textContent=rec.mapped?'Conserver le créneau Live Score':'Rapprocher sans modifier le match';
+  }else{
+   $('moja-local-comparison160011').hidden=true;$('moja-local-fields160011').hidden=false;
+   $('moja-local-format-label160011').hidden=false;$('moja-local-format-note160011').hidden=false;
+   $('moja-local-confirm16001').textContent='Programmer';$('moja-local-keep160011').hidden=true;
+  }
+  $('moja-local-courts16001').replaceChildren();localStatus(rec?.reason||(src&&src.day<today?'Le créneau MOJA est passé. '+(action==='schedule'?'Choisissez une date à venir.':'Le match existant ne sera pas déplacé automatiquement.'):''));
+  localLock();localRoot.showModal();
+  if(!action)return;
+  try{
+   const courts=await env.localCourts(context,sessionKey);
+   if(localDraft!==draft||!valid()||!localRoot.open)return;
+   for(const c of courts)$('moja-local-courts16001').append(env.option(c,c));
+   const sourceCourt=preferred?.court||'';
+   const remembered=courtMappings.get(courtMapKey(sourceCourt));
+   const fromSaved=[...new Set([...reconciliation.values()].filter(x=>x.state==='same'&&x.mapped&&x.source_slot?.court===sourceCourt&&x.actual_slot&&x.source_slot.day===x.actual_slot.day&&x.source_slot.time===x.actual_slot.time).map(x=>x.actual_slot.court))];
+   const pick=remembered&&courts.includes(remembered)?remembered:fromSaved.length===1&&courts.includes(fromSaved[0])?fromSaved[0]:courts.includes(sourceCourt)?sourceCourt:'';
+   if(!$('moja-local-court16001').value&&pick)$('moja-local-court16001').value=pick;
+   if(reconcileEnabled&&!pick&&sourceCourt&&!$('moja-local-court16001').value)localStatus('MOJA indique « '+sourceCourt+' ». Choisissez son terrain correspondant dans Live Score.');
+  }catch(e){if(localDraft===draft&&localRoot.open)localStatus('Liste des terrains indisponible : saisissez le nom exact du terrain.');}
+ }
+ async function confirmLocal(keepExisting=false){
+  const d=localDraft;if(!d||!valid()||busy||!env.online()||!localRoot.open||d.source!==snap||!env.canLocalProgram())return;
+  const action=reconcileEnabled?(keepExisting?'keep':d.action):'schedule';if(!action||action==='keep'&&!d.rec?.actual_slot)return;
+  const day=action==='keep'?null:$('moja-local-day16001').value,time=action==='keep'?null:$('moja-local-time16001').value,court=action==='keep'?null:$('moja-local-court16001').value.trim(),format=action==='schedule'?$('moja-local-format16001').value:null;
+  if(action!=='keep'&&(!day||day<parisToday()||!/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(time)||!court||action==='schedule'&&!/^fft-[1-7]$/.test(format))){localStatus('Choisissez une date, une heure, un terrain'+(action==='schedule'?' et le format':'')+'.');return;}
+  if(reconcileEnabled&&d.fixed&&action!=='keep'&&(day!==d.rec.source_slot.day||time!==d.rec.source_slot.time)){localStatus('Utilisez la date et l’heure de MOJA.');return;}
+  busy=true;lock();localLock();localStatus('Vérification du planning…');
+  const stay=()=>valid()&&localDraft===d&&context===d.owner&&sessionKey===d.sid&&localRoot.open;
+  let committed=false;
+  try{
+   const r=reconcileEnabled?await env.localReconcile(d.owner,d.sid,d.revision,d.row.line,{day,time,court,format,action,token:d.rec.token}):await env.localProgram(d.owner,d.sid,d.revision,d.row.line,{day,time,court,format});
+   if(!stay())return;
+   if(r?.ok!==true||r.line!==d.row.line||r.revision!==d.revision)throw Error('Programmation non confirmée. Actualisez le tournoi avant de réessayer.');
+   committed=true;if(action==='schedule')formats.set(localFormatKey(d.row),format);
+   if(d.rec?.source_slot?.court){const chosen=action==='keep'?d.rec.actual_slot?.court:court;if(chosen&&action!=='keep')courtMappings.set(courtMapKey(d.rec.source_slot.court),chosen);}
+   closeLocal();
+  }catch(e){if(stay())localStatus(e.message||'Programmation indisponible. Actualisez avant de réessayer.');}
+  finally{busy=false;lock();localLock();}
+  if(committed&&valid()&&context===d.owner&&sessionKey===d.sid){
+   const keep=programFilter;await loadSaved('program');programFilter=keep;render();
+   if(valid()&&context===d.owner&&sessionKey===d.sid)status(localLines.has(d.row.line)?action==='move'?'Créneau actualisé sur le match existant, sans doublon.':action==='keep'?'Créneau conservé. Match rapproché sans modification.':'Match programmé. Retrouvez-le dans « Programmés » et dans le planning d’arbitrage.':'Enregistrement confirmé. Actualisez le tournoi pour retrouver son créneau.');
+  }
+ }
+ if(localEnabled){
+  $('moja-local-close16001').onclick=()=>{if(!busy)closeLocal();};
+  $('moja-local-confirm16001').onclick=()=>void confirmLocal(false);
+  $('moja-local-keep160011').onclick=()=>void confirmLocal(true);
+  localRoot.addEventListener('cancel',e=>{e.preventDefault();if(!busy)closeLocal();});
+ }
  let previewModel=null,previewSeq=0,previewView='structure',previewSection='',previewDate='',previewExpected=null,previewLinks=new Map(),previewPoll=false,previewLinkState='',previewSignature='';
  let publicationState=null,publicationBusy=false;
  function publicationReset(){publicationState=null;publicationBusy=false;$('moja-publication1612').hidden=true;$('moja-publication-link1612').hidden=true;$('moja-publication-link1612').href='';}
@@ -10601,7 +10928,7 @@ function makeMoja1601(env){
  const current=()=>env.context();
  const valid=()=>root.open&&env.allowed()&&current()===context&&env.sessionKey()===sessionKey;
  function fileLists(){return inputIds.map(id=>[...$(id).files]);}
- function reset(){clearPreview();tvStop();seq++;snap=null;linked=new Map();signature='';linkState='';lastScoreAt=0;mode='program';date='';which='';$('moja-preview1601').hidden=true;$('moja-content1601').replaceChildren();$('moja-metrics1601').replaceChildren();}
+ function reset(){if(localEnabled)closeLocal();localLines=new Set();localOrphans=0;reconciliation=new Map();diagnosticsOK=false;programFilter='todo';clearPreview();tvStop();seq++;snap=null;linked=new Map();signature='';linkState='';lastScoreAt=0;mode='program';date='';which='';$('moja-preview1601').hidden=true;$('moja-content1601').replaceChildren();$('moja-metrics1601').replaceChildren();}
  function lock(){for(const id of inputIds)$(id).disabled=busy;$('moja-read1601').disabled=busy||!$('moja-matches1601').files.length;$('moja-close1601').disabled=busy;$('moja-load1602').disabled=busy||!env.online()||!env.hasCompetition();$('moja-create1603').disabled=busy||!env.online();}
  function close(){if(busy)return;clearPreview();if(tv){tvExit();return;}root.close();}
  function sync(){
@@ -10614,7 +10941,7 @@ function makeMoja1601(env){
  }
  async function open(view='program'){
   if(!env.allowed()||root.open)return;context=current();sessionKey=env.sessionKey();$('moja-selected1601').textContent=env.contextLabel();root.showModal();mode=view;lock();
-  if(snap){render();void tick();return;}
+  if(snap&&(!localEnabled||!snap.savedRevision)){render();void tick();return;}
   if(!env.hasCompetition()){revision=null;$('moja-files-panel1602').open=true;status('Sélectionnez les exports MOJA du tournoi.');return;}
   await loadSaved(view);
  }
@@ -10627,16 +10954,16 @@ function makeMoja1601(env){
    if(!r||!Number.isInteger(r.revision)||r.revision<0||(r.revision>0&&!r.snapshot))throw Error('Réponse de sauvegarde invalide.');
    revision=r.revision;
    if(r.snapshot){
-    const restored=mojaRestore1602(r.snapshot);
+    const restored=mojaRestore1602(r.snapshot),rec=reconcileEnabled?parseReconciliation(r.reconciliation):new Map();
     if(mojaSourceKey1601(restored.declaredTitle)!==mojaSourceKey1601(env.competitionLabel()))throw Error('Le titre de cet import ne correspond plus au tournoi.');
-    reset();snap=restored;snap.savedRevision=revision;mode=view;status('Exports MOJA enregistrés retrouvés.');$('moja-files-panel1602').open=false;render();
+    reset();snap=restored;snap.savedRevision=revision;mode=view;if(localEnabled){localLines=new Set(Array.isArray(r.local_lines)?r.local_lines:[]);localOrphans=Number(r.orphans)||0;reconciliation=rec;diagnosticsOK=true;}status('Exports MOJA enregistrés retrouvés.');$('moja-files-panel1602').open=false;render();
    }else{reset();mode=view;$('moja-files-panel1602').open=true;status('Sélectionnez la liste des matchs et les autres exports disponibles.');}
-  }catch(e){if(valid()){revision=null;status('Sauvegarde MOJA indisponible : '+(e.message||e)+'. La lecture locale reste possible.');}}
+  }catch(e){if(valid()){revision=null;diagnosticsOK=false;status('Sauvegarde MOJA indisponible : '+(e.message||e)+'. La lecture locale reste possible.');}}
   finally{busy=false;lock();if(valid()&&snap){render();void tick();}}
  }
  async function save(){
   if(!valid()||busy||revision===null||!snap?.titleOK||snap.savedRevision||snap.restored||!env.online())return;
-  const draft=snap,ticket=seq,k=context,p=mojaSnapshot1602(draft);
+  const draft=snap,ticket=seq,k=context,p=mojaSnapshot1602(draft);let refreshLocal=false;
   // Si la liste seule porte un nom Excel tronqué, le titre complet sélectionné
   // a déjà été vérifié par la règle de préfixe MOJA.
   if(!draft.sections.length)p.title=env.competitionLabel();
@@ -10666,9 +10993,10 @@ function makeMoja1601(env){
    if(!env.confirm('Conserver les exports MOJA dans « '+env.competitionLabel()+' » ? Aucune rencontre, aucun score ni aucune diffusion ne seront modifiés.'))return;
    const r=await env.save(k,revision,p);if(!valid()||ticket!==seq||draft!==snap)return;
    if(r?.revision!==revision+1||!r.snapshot)throw Error('Enregistrement non confirmé.');
-   revision=r.revision;snap.savedRevision=revision;status('Exports MOJA enregistrés. Aperçu retrouvé sans recharger les fichiers.');$('moja-files-panel1602').open=false;
+   revision=r.revision;snap.savedRevision=revision;refreshLocal=localEnabled;status('Exports MOJA enregistrés. Aperçu retrouvé sans recharger les fichiers.');$('moja-files-panel1602').open=false;
   }catch(e){if(valid()&&ticket===seq&&draft===snap){status('Enregistrement non confirmé : '+(e.message||e)+'. Retrouvez la sauvegarde avant de réessayer.');revision=null;}}
   finally{busy=false;lock();if(valid()&&snap){render();void tick();}}
+  if(refreshLocal&&valid())await loadSaved('program');
  }
  function existingTarget(){return snap&&!snap.titleOK&&mojaFullTitle1603(snap)?env.existing(snap.declaredTitle):null;}
  function newAllowed(){return snap&&!snap.titleOK&&!snap.created1603&&mojaFullTitle1603(snap)&&!existingTarget()&&env.canCreate(snap.declaredTitle);}
@@ -10768,6 +11096,8 @@ function makeMoja1601(env){
    if(r?.revision!==expected||!r.snapshot)throw Error('Les exports ont changé. Retrouvez la dernière sauvegarde avant de poursuivre.');
    const latest=mojaRestore1602(r.snapshot);
    if(mojaSourceKey1601(latest.declaredTitle)!==mojaSourceKey1601(env.competitionLabel()))throw Error('Tournoi différent');
+   if(kind==='programSaved'&&reconcileEnabled){const rec=parseReconciliation(r.reconciliation);latest.list.rows=latest.list.rows.filter(x=>rec.get(x.line)?.state==='new'&&rec.get(x.line)?.source_slot);}
+   else if(localEnabled&&kind==='programSaved'&&Array.isArray(r.local_lines))latest.list.rows=latest.list.rows.filter(x=>!r.local_lines.includes(x.line));
    payload=kind==='programSaved'?mojaProgram1604(latest):mojaRoster1604(latest);
    if(kind==='programSaved'&&!payload.data.length||kind==='playersSaved'&&!payload?.players.length)throw Error('Aucune donnée complète et vérifiable');
   }catch(e){payload=null;if(valid())status('Vérification impossible : '+(e.message||e));}
@@ -10810,20 +11140,57 @@ function makeMoja1601(env){
    if(roster)for(const p of roster.players.slice().sort((a,b)=>a.name.localeCompare(b.name,'fr')))box.append(node('p',p.name+(p.rank?' · '+p.rank:'')+(p.club?' · '+p.club:''),'moja-player1601'));
    else box.append(node('p','Aucune fiche reconnue.'));
   }else if(mode==='program'){
-   const ready=mojaProgram1604(snap).data.length;
-   if(titleOK&&snap.savedRevision&&ready&&env.canProgram())box.append(button('Préparer les matchs pour l’arbitrage',()=>void handoffSaved('programSaved'),busy||!env.online()));
+   const ready=mojaProgram1604(snap).data.filter(r=>reconcileEnabled?diagnosticsOK&&reconciliation.get(r.line)?.state==='new'&&reconciliation.get(r.line)?.source_slot:!localEnabled||!localLines.has(r.line)&&!linked.has(r.line)).length;
+   if(titleOK&&snap.savedRevision&&ready&&env.canProgram())box.append(button(reconcileEnabled?'Préparer les créneaux MOJA en lot':'Préparer les matchs pour l’arbitrage',()=>void handoffSaved('programSaved'),busy||!env.online()));
    else if(titleOK&&ready&&!snap.savedRevision)box.append(node('small','Enregistrez les exports pour préparer les matchs.'));
    else if(titleOK&&ready&&!env.canProgram())box.append(node('p','Préparation des matchs verrouillée pour cette compétition. Vérifiez son activation privée.'));
-   else if(titleOK&&!ready)box.append(node('p','Aucun simple avec deux joueurs et un créneau complet. Actualisez la liste des matchs après programmation dans MOJA.'));
-   if(titleOK&&snap.savedRevision&&ready&&env.canProgram()&&mojaRoster1604(snap))box.append(button('Vérifier les joueurs du tournoi',()=>void handoffSaved('playersSaved'),busy||!env.online()));
+   else if(titleOK&&!ready&&!localEnabled)box.append(node('p','Aucun simple avec deux joueurs et un créneau complet. Actualisez la liste des matchs après programmation dans MOJA.'));
+   if(localEnabled&&titleOK&&snap.savedRevision){
+    if(!env.canLocalProgram())box.append(node('p','Activez la compétition au TC ST BONNET pour programmer directement.'));
+    if(reconcileEnabled){
+     box.append(button('Actualiser le planning',async()=>{const keep=programFilter;await loadSaved('program');programFilter=keep;render();},busy||!env.online()));
+     if(!diagnosticsOK)box.append(node('p','Programmation non vérifiée. Actualisez le planning avant toute création ou modification.','draw-warning1539'));
+    }
+    const filters=node('div','','moja-controls1602');
+    for(const [v,label] of [['todo','À programmer'],['scheduled','Programmés'],['waiting','En attente'],['finished','Terminés'],['all','Tous']]){
+     const n=rows.filter(r=>v==='all'||category(r)===v).length;
+     const b=button(label+' ('+n+')',()=>{programFilter=v;date='';render();},busy);b.setAttribute('aria-pressed',String(programFilter===v));filters.append(b);
+    }
+    box.append(filters);
+    if(localOrphans)box.append(node('p',localOrphans+' programmation(s) locale(s) à vérifier dans le planning : une identité ou une opposition MOJA a changé. Aucun nouveau match ne sera créé automatiquement.','draw-warning1539'));
+   }
+   if(titleOK&&snap.savedRevision&&(localEnabled||ready&&env.canProgram())&&mojaRoster1604(snap))box.append(button('Vérifier les joueurs du tournoi',()=>void handoffSaved('playersSaved'),busy||!env.online()));
    const dates=[...new Set(rows.filter(r=>r.date).map(r=>r.date))].sort();
    const opts=[['','Toutes les rencontres'],...dates.map(d=>[d,d.split('-').reverse().join('/')]),['none','Sans date']];
-   const select=node('select');select.setAttribute('aria-label','Journée MOJA');for(const [v,t] of opts)select.append(env.option(t,v));select.value=date;select.onchange=()=>{date=select.value;render();};box.append(select);
-   const displayed=rows.filter(r=>!date||date==='none'&&!r.date||r.date===date).sort((a,b)=>(a.date||'9999') .localeCompare(b.date||'9999')||(a.time||'99').localeCompare(b.time||'99')||a.court.localeCompare(b.court)||a.line-b.line);
+   const select=node('select');select.setAttribute('aria-label','Journée MOJA');for(const [v,t] of opts)select.append(env.option(t,v));select.value=date;select.onchange=()=>{date=select.value;render();};if(!localEnabled||!snap.savedRevision||programFilter!=='todo')box.append(select);
+   const displayed=rows.filter(r=>(!localEnabled||!snap.savedRevision||programFilter==='all'||category(r)===programFilter)&&(!date||date==='none'&&!r.date||r.date===date)).sort((a,b)=>(a.date||'9999') .localeCompare(b.date||'9999')||(a.time||'99').localeCompare(b.time||'99')||a.court.localeCompare(b.court)||a.line-b.line);
    for(const r of displayed){
     const c=node('article','','moja-preview-row1601'),name=(p,q)=>[p,q].filter(x=>x.name).map(x=>x.name+(x.rank?' ('+x.rank+')':'')).join(' / ')||'À déterminer';
-    c.append(node('strong',[r.date?r.date.split('-').reverse().join('/'):'Sans date',r.time||r.rawTime,r.court].filter(Boolean).join(' · ')),node('span',name(r.players[0],r.players[1])+' — '+name(r.players[2],r.players[3])),node('small',r.event+' · '+r.cut+(r.round?' · '+r.round:'')),node('small',r.completed?'Résultat MOJA : '+[r.score,r.result].filter(Boolean).join(' · '):r.scheduled?(r.known?'Créneau MOJA':'Créneau MOJA · qualification en attente'):(r.known?'À programmer':'Qualification en attente')));
+    c.append(node('strong',[r.date?r.date.split('-').reverse().join('/'):'Sans date',r.time||r.rawTime,r.court].filter(Boolean).join(' · ')),node('span',name(r.players[0],r.players[1])+' — '+name(r.players[2],r.players[3])),node('small',r.event+' · '+r.cut+(r.round?' · '+r.round:'')),node('small',r.completed?'Résultat MOJA : '+[r.score,r.result].filter(Boolean).join(' · '):r.scheduled?(r.known?(reconcileEnabled&&localLines.has(r.line)?'Créneau Live Score':'Créneau MOJA'):'Créneau MOJA · qualification en attente'):(r.known?'À programmer':'Qualification en attente')));
     const m=linked.get(r.line),value=mojaLiveText1602(m,r,r.players[0].license,env.score);if(value)c.append(node('strong',value.text,'moja-score1602'));else if(m)c.append(node('small','Match Live Score associé','moja-score1602'));
+    if(reconcileEnabled&&titleOK&&snap.savedRevision){
+     const d=reconciliation.get(r.line),disabled=busy||!diagnosticsOK||!env.online()||!env.canLocalProgram();
+     if(d){
+      if(d.state==='new'){
+       if(d.source_slot)c.append(node('small','Créneau MOJA à reprendre : '+slotText(d.source_slot)));
+       c.append(button(d.source_slot?'Préparer ce match MOJA':'Programmer',()=>void openLocal(r),disabled));
+      }else if(d.state==='blocked'){
+       c.append(node('small',d.reason||'Match à vérifier. Aucun doublon ne sera créé.','moja-match-difference160011'));
+      }else{
+       if(d.actual_slot)c.append(node('small','Live Score : '+slotText(d.actual_slot),'moja-score1602'));
+       if(d.state==='same'){c.append(node('small','Déjà programmé · aucun doublon','moja-score1602'));}
+       else if(d.state==='change'||d.state==='link'||d.state==='local'||d.state==='protected'){
+        if(d.state==='change'||d.state==='protected'||d.state==='local')c.append(node('small','MOJA : '+slotText(d.source_slot),'moja-match-difference160011'));
+        if(d.reason)c.append(node('small',d.reason));
+        const label=d.state==='change'?'Actualiser le créneau':d.state==='link'?'Rapprocher le match':d.state==='protected'?'Vérifier (match protégé)':'Vérifier le créneau';
+        c.append(button(label,()=>void openLocal(r),disabled||!d.actual_slot&&(!d.editable||!d.source_slot)));
+       }
+      }
+     }else if(mojaLocalCandidate16001(r))c.append(node('small','Rencontre non vérifiée : actualisez le planning.'));
+    }else if(localEnabled&&titleOK&&snap.savedRevision){
+     if(localLines.has(r.line))c.append(node('small','Programmé dans Live Score','moja-score1602'));
+     else if(mojaLocalCandidate16001(r)&&!m)c.append(button('Programmer',()=>void openLocal(r),busy||!env.online()||!env.canLocalProgram()||linkState!=='ok'));
+    }
     box.append(c);
    }
    if(!displayed.length)box.append(node('p','Aucune rencontre.'));
@@ -10968,23 +11335,27 @@ const mojaTournament1601=makeMoja1601({
  enterTV:()=>{const panel=el13('moja-tv1605');if(!document.fullscreenElement&&panel.requestFullscreen){try{Promise.resolve(panel.requestFullscreen()).catch(()=>{});}catch(e){}}},
  exitTV:()=>{if(document.fullscreenElement===el13('moja-tv1605')){try{Promise.resolve(document.exitFullscreen()).catch(()=>{});}catch(e){}}},
  canProgram:()=>navigator.onLine&&importScope1578(el13('select-competition').value,el13('select-site').value),
+ canLocalProgram:()=>navigator.onLine&&el13('select-site').value===pilotSite1560&&arbitrageScope1560(el13('select-competition').value,pilotSite1560),
+ localCourts:async(k,sid)=>{const stay=()=>!!session&&session.user.id===sid&&roleUtilisateur==='admin'&&page13==='competitions'&&k===superContext1531();if(!stay())throw Error('Contexte non autorisé');const [site]=JSON.parse(k);const {data,error}=await client.from('matches').select('court_name').eq('venue_id',site).order('court_name').limit(1000);if(error)throw error;if(!stay())throw Error('Contexte modifié');return [...new Set((data||[]).map(r=>r.court_name).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));},
+ localReconcile:async(k,sid,rev,line,p)=>{const stay=()=>!!session&&session.user.id===sid&&roleUtilisateur==='admin'&&page13==='competitions'&&k===superContext1531();if(!stay())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);const {data,error}=await client.rpc('tennis_moja_reconcile_v160011',{p_competition:comp,p_venue:site,p_revision:rev,p_line:line,p_token:p.token,p_action:p.action,p_day:p.day,p_time:p.time,p_court:p.court,p_format:p.format});if(error)throw error;if(!stay())throw Error('Contexte modifié');return data;},
+
  canDraw:()=>navigator.onLine&&drawScopeAllowed1578(el13('select-competition').value,el13('select-site').value),
  canTmc:()=>navigator.onLine&&preparedSelection1578(),
  read:async(f,visual)=>readWorkbook1539(new Uint8Array(await f.arrayBuffer()),undefined,visual),
  score:scorePanel1527,confirm:t=>confirm(t),
  preview:async(k,sid)=>{const stay=()=>!!session&&session.user.id===sid&&roleUtilisateur==='admin'&&page13==='competitions'&&k===superContext1531();
   if(!stay())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);
-  const {data,error}=await client.rpc('tennis_moja_preview_v1613',{p_competition:comp,p_venue:site});
+  const {data,error}=await client.rpc('tennis_moja_preview_v16001',{p_competition:comp,p_venue:site});
   if(error)throw error;if(!stay())throw Error('Contexte modifié');return data;},
  previewLive:async(k,sid,revision)=>{const stay=()=>!!session&&session.user.id===sid&&roleUtilisateur==='admin'&&page13==='competitions'&&k===superContext1531();
   if(!stay())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);
-  const {data,error}=await client.rpc('tennis_moja_live_preview_v1611',{p_competition:comp,p_venue:site,p_expected_revision:revision});
+  const {data,error}=await client.rpc('tennis_moja_live_preview_v16001',{p_competition:comp,p_venue:site,p_expected_revision:revision});
   if(error)throw error;if(!stay())throw Error('Contexte modifié');return data;},
  publication:async(k,sid,revision,enable)=>{const stay=()=>!!session&&session.user.id===sid&&roleUtilisateur==='admin'&&page13==='competitions'&&k===superContext1531();
   if(!stay())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);
   const {data,error}=await client.rpc('tennis_moja_publication_v1614',{p_competition:comp,p_venue:site,p_revision:revision,p_enable:enable});
   if(error)throw error;if(!stay())throw Error('Contexte modifié');return data;},
- load:async k=>{if(!session||roleUtilisateur!=='admin'||page13!=='competitions'||k!==superContext1531())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);const {data,error}=await client.rpc('tennis_moja_import_v1602',{p_competition:comp,p_venue:site,p_expected_revision:null,p_snapshot:null});if(error)throw error;return data;},
+ load:async k=>{if(!session||roleUtilisateur!=='admin'||page13!=='competitions'||k!==superContext1531())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);const {data,error}=await client.rpc('tennis_moja_load_v160011',{p_competition:comp,p_venue:site});if(error)throw error;return data;},
  save:async(k,revision,snapshot)=>{if(!session||roleUtilisateur!=='admin'||page13!=='competitions'||k!==superContext1531())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);const {data,error}=await client.rpc('tennis_moja_import_v1602',{p_competition:comp,p_venue:site,p_expected_revision:revision,p_snapshot:snapshot});if(error)throw error;return data;},
  live:async k=>{if(!session||roleUtilisateur!=='admin'||page13!=='competitions'||k!==superContext1531())throw Error('Contexte non autorisé');const [site,comp]=JSON.parse(k);const {data,error}=await client.rpc('tennis_moja_scores_v1602',{p_competition:comp,p_venue:site});if(error)throw error;return data;},
  tvRead:async(k,sid)=>{
