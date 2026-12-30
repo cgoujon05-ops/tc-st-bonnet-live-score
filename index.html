@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TC ST BONNET LIVE SCORE — V16.01 OFFICIELLE</title>
+  <title>TC ST BONNET LIVE SCORE — V16.02 OFFICIELLE</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="TC ST BONNET — Suivez les scores en direct !">
   <meta property="og:description" content="Matchs en direct, programmes et résultats. Gratuit, sans inscription ni téléchargement.">
@@ -429,6 +429,11 @@ body.board-mode1528 > :not(#board1527):not(script) {display:none!important}
 #b-status1527 {font-size:clamp(11px,min(1.8vw,3.2vh),22px);font-weight:800;color:#dce7d7;line-height:1.12}
 #b-status1527[data-warn=true] {color:#ffe0a2}
 #b-fresh1527 {font-size:clamp(9px,1.1vw,14px);color:#b4d0c0;margin-top:2px}
+/* V16.02 : les deux états restent lisibles sur un téléphone en paysage. */
+#b-display16002{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;margin-top:3px;font-size:clamp(9px,1.08vw,13px);line-height:1.15;color:#bfd6ca}
+#b-display16002 span[data-ok=true]{color:#a7eac0;font-weight:700}
+#b-display16002 span[data-warn=true]{color:#ffd69c}
+@media(max-height:420px) and (orientation:landscape){#b-display16002{font-size:9px;margin-top:2px;gap:2px 4px}}
 #b-voice1527[aria-pressed=true] {background:#236e48;border-color:#d6e997}
 #b-audio1527 {display:flex;gap:5px;align-items:center;justify-content:flex-end;min-width:0;flex-wrap:wrap}
 #b-server1527 {font-size:12px;max-width:160px;padding:6px;border-radius:5px;background:#fff;color:#102e24}
@@ -1582,7 +1587,7 @@ body.tmc-flow-mode1594 #retour1511{display:none!important}
 @media(max-height:500px){.moja-qualified-tv1608{justify-content:flex-start}}
 </style></head>
 <body>
-  <header id="entete1520"><img id="logo1520" src="./icon-192.png" width="48" height="48" alt="" hidden><div><h1>🎾 TC ST BONNET</h1><h2>LIVE SCORE — V16.01 · VERSION OFFICIELLE</h2></div></header>
+  <header id="entete1520"><img id="logo1520" src="./icon-192.png" width="48" height="48" alt="" hidden><div><h1>🎾 TC ST BONNET</h1><h2>LIVE SCORE — V16.02 · VERSION OFFICIELLE</h2></div></header>
 <section id="accueil1511" hidden><img src="./icon-192.png" width="110" height="110" alt="Logo TC ST BONNET" style="margin:auto;border-radius:18px"><a href="?mode=spectateur">👁 Voir les scores en direct<small>Accès libre sans compte</small></a><a href="?mode=spectateur&amp;moja=1">🏆 Tournois MOJA<small>Programmes, tableaux, résultats et TV</small></a><a href="?mode=gestion">🔐 Espace de gestion<small>Administrateurs, entraîneurs et joueurs autorisés</small></a></section><div id="authbar1520"><a id="retour1511" href="?" hidden>← Accueil</a>
 <input id="email-connexion" type="email" placeholder="Adresse e-mail">
 <input id="motdepasse-connexion" type="password" placeholder="Mot de passe">
@@ -2187,7 +2192,7 @@ style="padding:14px; font-size:16px; border-radius:12px; background:#92400e; col
  </header>
  <main class="board-main"><div id="b-grid1527" class="board-grid" role="table" aria-label="Score du match"></div><div id="b-rest1568" hidden><span id="b-rest-label1568">Changement de côté</span><strong id="b-rest-clock1568" aria-live="off">01:30</strong></div><div id="b-warm1570" hidden><span id="b-warm-label1570">Échauffement</span><strong id="b-warm-clock1570">05:00</strong><button type="button" id="b-play1570" disabled>Jouez</button><span id="b-warm-msg1570">Le premier serveur valide quand les deux joueurs sont prêts.</span></div></main>
  <footer class="board-footer">
-  <div class="board-status-box"><div id="b-status1527" role="status">Match</div><div id="b-fresh1527"></div></div>
+  <div class="board-status-box"><div id="b-status1527" role="status">Match</div><div id="b-fresh1527"></div><div id="b-display16002" role="status" aria-live="polite"><span id="b-wake16002"></span><span id="b-landscape16002"></span></div></div>
   <div id="b-audio1527"><select id="b-server1527" aria-label="Premier serveur" hidden><option value="">Premier serveur ?</option><option value="0">Joueur / équipe 1</option><option value="1">Joueur / équipe 2</option></select><button id="b-voice1527" class="board-button" type="button" aria-pressed="false">Voix</button><button id="b-repeat1527" class="board-button" type="button" hidden>Répéter</button><button id="b-retry1529" class="board-button" type="button" hidden>Réessayer</button><details id="b-voice-settings1529"><summary class="board-button">⚙ Voix</summary><div class="voice-settings-pop1529"><label>Préférence du terrain<select id="b-gender1530"><option value="male">Voix masculine</option><option value="female">Voix féminine</option></select></label><label>Voix installée<select id="b-voice-list1529"><option value="">Automatique</option></select></label><label>Tonalité<select id="b-pitch1529"><option value="auto">Automatique</option><option value="0.70">Très grave</option><option value="0.85">Grave</option><option value="1.00">Normale</option><option value="1.15">Claire</option><option value="1.30">Aiguë</option><option value="1.45">Très aiguë</option></select></label><label>Débit<select id="b-rate1530"><option value="0.8">Lent</option><option value="0.9">Normal</option><option value="1.0">Soutenu</option><option value="1.1">Rapide</option></select></label><p id="b-voice-profile1529" role="status"></p><details id="b-pronunciation-toggle1568"><summary>Prononciation des joueurs</summary><p>Écris le nom comme il se prononce. Vide = prononciation automatique. Réglages uniquement sur cet appareil, sans modifier les noms officiels.</p><div id="b-pronunciation1568"></div><button id="b-save-pronunciation1568" class="board-button" type="button">Enregistrer les prononciations</button><p id="b-pronunciation-msg1568" role="status"></p></details><button id="b-preview1530" class="board-button" type="button">🔊 Écouter la voix</button><p>Un seul appareil sonore par terrain. Réglages mémorisés sur cet appareil.</p><button id="b-settings-close1529" class="board-button" type="button">Fermer</button></div></details><div id="b-msg1527" role="status"></div></div>
  </footer>
 </section>
@@ -3524,6 +3529,97 @@ function courtDuration1568(m,now=Date.now()){
  if(!Number.isFinite(from)||!Number.isFinite(to)||to<from)return '—';
  const sec=Math.floor((to-from)/1000);return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
+// V16.02 — un verrou d'écran propre au Tableau virtuel, sans toucher au score ni à la voix.
+function makeBoardDisplay16002(env){
+ let opened=false,suspended=false,visible=false,full=false,generation=0;
+ let wake=null,wakePending=false,nextWake=0,wakeStatus='idle';
+ let orientationOwned=false,orientationPending=false,orientationAttempt=-1,orientationStatus='idle',lastPaint='';
+ const eligible=()=>opened&&!suspended&&env.visible();
+ const releaseSentinel=async sentinel=>{if(sentinel&&!sentinel.released)try{await sentinel.release();}catch(e){}};
+ function paint(){
+  const key=[wakeStatus,orientationStatus,full,opened].join('|');
+  if(key!==lastPaint){lastPaint=key;env.paint({wake:wakeStatus,orientation:orientationStatus,full,opened});}
+ }
+ function releaseWake(){
+  const old=wake;wake=null;void releaseSentinel(old);
+ }
+ function unlockOrientation(){
+  if(!orientationOwned)return;
+  // A hidden document can reject unlock. Retain ownership and retry when visible.
+  try{env.unlockOrientation();orientationOwned=false;}catch(e){}
+ }
+ async function ensureWake(){
+  if(!eligible())return;
+  if(!env.hasWake()){wakeStatus='unsupported';paint();return;}
+  if(wake&&!wake.released){wakeStatus='active';paint();return;}
+  if(wake?.released){wake=null;wakeStatus='denied';nextWake=env.now()+30000;paint();}
+  if(wakePending||env.now()<nextWake)return;
+  const stamp=generation;wakePending=true;wakeStatus='pending';paint();
+  try{
+   const lock=await env.requestWake();
+   if(stamp!==generation||!eligible()){await releaseSentinel(lock);return;}
+   if(!lock||lock.released){wakeStatus='denied';nextWake=env.now()+30000;return;}
+   wake=lock;wakeStatus='active';
+   lock.addEventListener('release',()=>{
+    if(wake!==lock)return;
+    wake=null;wakeStatus=eligible()?'denied':'idle';nextWake=env.now()+30000;paint();
+   });
+  }catch(e){
+   if(stamp===generation&&eligible()){wakeStatus='denied';nextWake=env.now()+30000;}
+  }finally{
+   wakePending=false;paint();
+   // An older request may resolve after a close/reopen or visibility change.
+   if(stamp!==generation&&eligible())void ensureWake();
+  }
+ }
+ async function ensureOrientation(){
+  if(!eligible())return;
+  if(!env.hasOrientation()){orientationStatus='unsupported';paint();return;}
+  if(orientationPending||orientationAttempt===generation)return;
+  const stamp=generation;
+  orientationAttempt=stamp;orientationPending=true;orientationStatus='pending';paint();
+  try{
+   await env.lockOrientation();
+   orientationOwned=true;
+   if(stamp===generation&&eligible())orientationStatus='locked';
+   else if(!opened||suspended)unlockOrientation();
+  }catch(e){
+   if(stamp===generation&&eligible())orientationStatus=full?'denied':'fullscreen';
+  }finally{
+   orientationPending=false;paint();
+   if(stamp!==generation&&eligible())void ensureOrientation();
+   else if(!opened||suspended)unlockOrientation();
+  }
+ }
+ function reconcile(){
+  const can=eligible(),fs=env.fullscreen();
+  if(can!==visible){
+   visible=can;generation++;nextWake=0;
+   if(!can){releaseWake();wakeStatus='idle';orientationStatus='idle';}
+  }
+  if(full!==fs){
+   full=fs;generation++;
+   // Browser fullscreen exit may remove an orientation lock. Request it again
+   // in the new context, never assert that the previous lock survived.
+   orientationStatus='idle';
+  }
+  if(!can){
+   if(!opened||suspended)unlockOrientation();
+   paint();return;
+  }
+  void ensureWake();void ensureOrientation();
+ }
+ function open(){if(opened)return;opened=true;suspended=false;nextWake=0;generation++;reconcile();}
+ function close(){
+  if(!opened)return;
+  opened=false;generation++;visible=false;nextWake=0;
+  wakeStatus=orientationStatus='idle';releaseWake();unlockOrientation();paint();
+ }
+ function pagehide(){suspended=true;generation++;reconcile();}
+ function pageshow(){suspended=false;generation++;nextWake=0;reconcile();}
+ return {open,close,sync:reconcile,visibility:reconcile,fullscreen:reconcile,pagehide,pageshow};
+}
+
 const panneau1527=(()=>{
  const $=el13, board=$('board1527'),grid=$('b-grid1527'),records=new Map();
  let selected=null,fromFullscreen=false,renderKey='',previousScroll=0,previousFocus=null,voicePref=null,autoPending=false,audioProblem='',voiceListKey='';
@@ -3570,8 +3666,29 @@ const panneau1527=(()=>{
  $('b-save-pronunciation1568').onclick=()=>{if(!selected||!peutSaisirMatch(selected.id))return;for(const {name,input} of pronunciationFields1568)input.value=vocal1513.setName1568(name,input.value);$('b-pronunciation-msg1568').textContent='Prononciations mémorisées sur cet appareil.';};
 
  const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+ const display16002=makeBoardDisplay16002({
+  visible:()=>!document.hidden,
+  fullscreen:()=>!!fullscreenElement(),
+  now:()=>Date.now(),
+  hasWake:()=>typeof navigator.wakeLock?.request==='function',
+  requestWake:()=>navigator.wakeLock.request('screen'),
+  hasOrientation:()=>typeof window.screen?.orientation?.lock==='function'&&typeof window.screen?.orientation?.unlock==='function',
+  lockOrientation:()=>window.screen.orientation.lock('landscape'),
+  unlockOrientation:()=>window.screen.orientation.unlock(),
+  paint:state=>{
+   const wake=$('b-wake16002'),land=$('b-landscape16002');
+   const w={idle:'',pending:'Écran : activation…',active:'● Écran actif',denied:'⚠ Veille possible',unsupported:'⚠ Veille non gérée'}[state.wake]||'';
+   const l={idle:'',pending:'Paysage : activation…',locked:'● Paysage verrouillé',fullscreen:'Paysage : plein écran',denied:'Rotation libre',unsupported:'Rotation libre'}[state.orientation]||'';
+   if(wake.textContent!==w)wake.textContent=w;
+   if(land.textContent!==l)land.textContent=l;
+   wake.dataset.ok=String(state.wake==='active');wake.dataset.warn=String(['denied','unsupported'].includes(state.wake));
+   land.dataset.ok=String(state.orientation==='locked');land.dataset.warn=String(['fullscreen','denied','unsupported'].includes(state.orientation));
+   wake.title=state.wake==='active'?'Maintien de l’écran accordé par le navigateur.':'Si la veille reste possible, vérifiez le délai de mise en veille et la batterie.';
+   land.title=state.orientation==='locked'?'Orientation paysage accordée par le navigateur.':'Si nécessaire, passez en plein écran ou verrouillez la rotation dans les réglages de l’appareil.';
+  }
+ });
  function panelMode(on){document.documentElement.classList.toggle('board-mode1528',on);document.body.classList.toggle('board-mode1528',on);board.hidden=!on;}
- function syncFullscreen(){const b=$('b-full1527'),inFull=fullscreenElement()===board;b.textContent=inFull?'Quitter plein écran':'⛶ Plein écran';b.setAttribute('aria-pressed',String(inFull));if(!inFull)fromFullscreen=false;}
+ function syncFullscreen(){const b=$('b-full1527'),inFull=fullscreenElement()===board;b.textContent=inFull?'Quitter plein écran':'⛶ Plein écran';b.setAttribute('aria-pressed',String(inFull));if(!inFull)fromFullscreen=false;display16002.fullscreen();}
  function exitPanelFullscreen(){const exit=document.exitFullscreen||document.webkitExitFullscreen; if(fullscreenElement()===board&&exit){try{Promise.resolve(exit.call(document)).catch(()=>{});}catch(e){}}}
  
  const context=()=>[$('select-site').value,$('select-competition').value].join('|');
@@ -3600,6 +3717,7 @@ const panneau1527=(()=>{
  }
  function close(){
   if(!selected)return;
+  display16002.close();
   vocal1513.stop();resetClock1568();pronunciationKey1568='';pronunciationFields1568=[];selected=null;voicePref=null;autoPending=false;audioProblem='';renderKey='';$('b-voice-settings1529').open=false;
   exitPanelFullscreen();panelMode(false);
   fromFullscreen=false;syncFullscreen();
@@ -3673,7 +3791,7 @@ const panneau1527=(()=>{
   resetClock1568();pronunciationKey1568='';voicePref=loadCourtVoice1529(selected.voiceKey,selected.court);autoPending=voicePref.enabled;audioProblem='';voiceListKey='';
   $('b-court1527').textContent=selected.court;$('b-server1527').value='';$('b-voice-settings1529').open=false;syncVoiceProfile();
   previousScroll=window.scrollY||0;previousFocus=document.activeElement;
-  panelMode(true);syncFullscreen();refresh(true);
+  panelMode(true);syncFullscreen();refresh(true);if(selected)display16002.open();
  }
  function record(m,slot,card){
   const r={m,slot,ctx:context(),at:Date.now()};records.set(m.id,r);
@@ -3696,6 +3814,9 @@ const panneau1527=(()=>{
  }
  $('b-close1527').onclick=close;
  document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
+ document.addEventListener('visibilitychange',display16002.visibility);
+ window.addEventListener?.('pagehide',display16002.pagehide);
+ window.addEventListener?.('pageshow',display16002.pageshow);
  $('b-full1527').onclick=async()=>{
   if(!selected)return;
   if(fullscreenElement()===board){exitPanelFullscreen();return;}
@@ -3728,7 +3849,7 @@ const panneau1527=(()=>{
  $('b-preview1530').onclick=()=>{refresh();if(selected&&!$('b-preview1530').disabled)vocal1513.previewPanel1530(selected.id);};
  $('b-settings-close1529').onclick=()=>{$('b-voice-settings1529').open=false;};
  $('b-repeat1527').onclick=()=>{refresh();if(selected&&vocal1513.activeMatch1527()===selected.id&&!$('b-repeat1527').disabled)$('v-repeat').click();};
- setInterval(()=>{refresh();document.querySelectorAll(".warmup-card1570:not([hidden])").forEach(e=>e._warmupUpdate1570?.());},1000);
+ setInterval(()=>{refresh();display16002.sync();document.querySelectorAll(".warmup-card1570:not([hidden])").forEach(e=>e._warmupUpdate1570?.());},1000);
  return {record,refresh,clear(){close();records.clear();}};
 })();
 
